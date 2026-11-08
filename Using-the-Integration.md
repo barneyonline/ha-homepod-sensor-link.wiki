@@ -18,15 +18,17 @@ One integration entry manages one or more HomePods. Add or manage devices throug
 
 Existing HomeKit Device temperature/humidity sensors keep their entities and history. Adoption adds monitoring. Newly provisioned sensors belong to HomePod Sensor Link.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png">
-  <img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
-</picture>
+<img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
 
 Device names and room labels in the screenshots are anonymised.
 
 Measurements can stay constant while fresh reads continue. Use diagnostic `last_checked` to detect stalled checks and the diagnostic status to identify access failures. Owned measurements become unavailable when setup is incomplete, access is blocked or their sample becomes stale.
+
+## Device names and areas
+
+Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**. The screenshot shows the device editor after setup.
+
+<img alt="Device editor for changing a HomePod name and assigning an area" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/10-device-name-area-light.png" width="580">
 
 ## Actions
 
@@ -41,19 +43,11 @@ Both actions require a Home Assistant administrator and an active integration. N
 
 Open the integration’s menu and choose **Reconfigure** to add or manage HomePods.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-light.png">
-  <img alt="Reconfigure options for adding devices, importing a pairing export, or managing existing devices" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-light.png" width="580">
-</picture>
+<img alt="Reconfigure options for adding devices, importing a pairing export, or managing existing devices" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-light.png" width="580">
 
 When adding devices, review the selection and recovery policy, then complete credential verification. Home Assistant confirms the update while healthy devices keep running.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png">
-  <img alt="Confirmation after adding devices to an existing integration" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png" width="580">
-</picture>
+<img alt="Confirmation after adding devices to an existing integration" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png" width="580">
 
 Recovery is on by default per selected device and requires verified administrator credentials. Monitoring-only setup discards the imported administrator secret after setup completes. Enabling recovery again requires re-importing it.
 
