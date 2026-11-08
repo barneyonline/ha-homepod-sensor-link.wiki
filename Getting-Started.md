@@ -32,10 +32,12 @@ The integration requires **Home Assistant 2026.11.0+** and installs through the 
 2. Select one or more HomePods. Recovery is **on by default** for each device; clear it for devices you want to monitor without recovery.
 3. From a local HA administrator session, open the credential-import link in another tab. Use HTTPS to protect credentials in transit; HTTP does not encrypt them.
 4. Upload your selected HAP CSV or JSON export, or enter the controller and accessory fields manually. Return to setup and select **Continue**. Import links expire after ten minutes; open a new link if needed.
-5. Wait for each device’s setup result. New devices receive a dedicated sensor connection while existing native sensor entries keep their entities and history.
+5. If the JSON includes address hints, setup discovers again and returns to **Select HomePods**. Review the new candidates and recovery choices before continuing. Then wait for each device’s setup result. New devices receive a dedicated sensor connection while existing native sensor entries keep their entities and history.
 6. Check that temperature and humidity readings appear for each device. Devices still awaiting credentials or setup can be completed separately; see [troubleshooting](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support).
 
 After an interrupted setup or restart, open **Reconfigure → Manage existing devices → Resume** for the pending device. **Cancel** pauses its setup. Ready devices continue working independently.
+
+If multicast browsing misses devices, open **Reconfigure → Import pairing export to find missing devices**. Import your authorised aiohomekit pairing dictionary, return to setup and continue. Current HAP advertisements supply the endpoints; the exported port is never used. Already active devices stay configured and are omitted from the add-device selection.
 
 ## Accepted credential formats
 
@@ -53,6 +55,8 @@ Typed JSON:
 ```
 
 An optional controller `iOSDeviceLTPK` is checked against the derived public key. A single JSON record containing these four fields and optional controller public key is also supported.
+
+An aiohomekit JSON dictionary keyed by `AccessoryPairingID` is also accepted. Each value contains the same controller and accessory fields. Optional `AccessoryIP` and `AccessoryIPs` literal unicast addresses are deduplicated into at most 64 directed DNS-SD queries; invalid, loopback, multicast, unspecified and link-local hints are ignored. `AccessoryPort` and `Connection` are accepted historical metadata and are unused. Discovery never replaces the imported identity pins.
 
 The selected CSV format requires `Account`, `Password`, `App / Group` columns. Every row must belong to `com.apple.hap.pairing`. Controller identity values contain 128 hexadecimal characters: the public key followed by the private seed. Accessory public keys contain 64 hexadecimal characters. Upload cap: 128 KiB; up to 64 controller and accessory records.
 

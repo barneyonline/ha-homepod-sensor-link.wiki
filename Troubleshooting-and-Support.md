@@ -10,6 +10,10 @@
 
 Check that HA and the HomePods are reachable on the local network and that your network allows HAP/mDNS traffic between them. Existing enabled native HomeKit entries also appear during setup.
 
+## Some HomePods appear only in AirPlay discovery
+
+AirPlay (`_airplay._tcp`) and the HomeKit sensor service (`_hap._tcp`) advertise separately. Seeing a speaker in AirPlay does not supply its HAP endpoint. If HAP multicast browsing is incomplete, use **Reconfigure → Import pairing export to find missing devices** with an authorised aiohomekit dictionary containing address hints. The integration sends bounded directed HAP DNS-SD queries through HA’s shared zeroconf instance, reads current ports from fresh replies, and returns to device selection before pairing. Check local connectivity if those queries also fail; exported ports may be stale.
+
 ## Credential import is refused
 
 Use an HA administrator session on the local network. Import links expire after ten minutes and are tied to the user who started setup. Open a new link if needed. Trusted proxies must preserve the real client address.
