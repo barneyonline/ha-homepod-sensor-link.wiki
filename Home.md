@@ -24,12 +24,10 @@ This Wiki is the reader-facing documentation for the experimental community inte
 | Check supported boundaries | [Known limitations](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Known-Limitations) |
 | Understand credential lifetime and removal | [Security](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security) |
 
-## Development and evidence
+## Development
 
-- [Development environment](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Development-Environment) and [contribution guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Contributing)
-- [Architecture](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Architecture), [protocol research](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Research) and [HA UI research](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/UI-Research)
-- [Validation evidence](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Validation), [completion boundaries](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Completion-Boundaries) and [roadmap](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Roadmap)
-- [Quality target and readiness](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Quality-and-Readiness), [quality research](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Quality-Research) and [dependency ownership](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Dependencies)
-- [Repository alignment](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Repository-Standards) and [release notes](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Release-Notes)
+- [Development environment](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Development-Environment)
+- [Architecture](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Architecture)
+- [Repository standards](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Repository-Standards)
 
-The [source repository](https://github.com/barneyonline/ha-homepod-sensor-link) retains the canonical documentation and generated snapshots so changes can be reviewed and checked. For documentation updates, follow the contribution and development guides. Wiki publication is explicit; CI does not write to the Wiki.
+The [source repository](https://github.com/barneyonline/ha-homepod-sensor-link) retains the canonical documentation, technical evidence and changelog. For documentation updates, follow the [contribution guide](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md) and development guide. Wiki publication is explicit; CI does not write to the Wiki.
