@@ -28,10 +28,41 @@ The integration requires **Home Assistant 2026.11.0+** and installs through the 
 
 ## Guided flow
 
+Device names in the screenshots are anonymised.
+
 1. Open **Settings → Devices & services → Add integration → HomePod Sensor Link**. The integration discovers available HomePods and existing native HomeKit entries.
-2. Select one or more HomePods. Recovery is **on by default** for each device; clear it for devices you want to monitor without recovery.
+2. Select one or more HomePods.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/04-select-homepods-dark.png">
+     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/04-select-homepods-light.png">
+     <img alt="Select the HomePods to add" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/04-select-homepods-light.png" width="580">
+   </picture>
+
+   Recovery is **on by default** for each device; clear it for devices you want to monitor without recovery.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/05-recovery-options-dark.png">
+     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/05-recovery-options-light.png">
+     <img alt="Choose automatic recovery per selected HomePod" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/05-recovery-options-light.png" width="580">
+   </picture>
+
 3. From a local HA administrator session, choose **Paste a CSV or JSON export** or **Enter controller credentials** in the standard setup dialog. Use HTTPS to protect credentials in transit; HTTP does not encrypt them.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/02-import-method-dark.png">
+     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/02-import-method-light.png">
+     <img alt="Choose a credential export or manual credential entry" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/02-import-method-light.png" width="580">
+   </picture>
+
 4. Open the selected HAP CSV or JSON export in a text editor and paste its contents, or enter the controller and accessory fields manually. The manual private-key field is masked. Submit the form to continue.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-dark.png">
+     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.png">
+     <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.png" width="580">
+   </picture>
+
 5. If the JSON includes address hints, setup discovers again and returns to **Select HomePods**. Review the new candidates and recovery choices before continuing. Then wait for each device’s setup result. New devices receive a dedicated sensor connection while existing native sensor entries keep their entities and history.
 6. Check that temperature and humidity readings appear for each device. Devices still awaiting credentials or setup can be completed separately; see [troubleshooting](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support).
 
