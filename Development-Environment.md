@@ -6,13 +6,13 @@
 
 # Development environment
 
-Python 3.14 runs in the official HA images. Docker is required; no local virtualenv or live installation is needed. `devtools/validation.json` holds the deliberate runtime/tooling matrix: HA 2026.10.0 and 2026.11.0 with aiohomekit 4.0.1, pinned coverage/Ruff/Node/hassfest, and strict mypy 2.3.1 on HA 2026.11.0.
+Python 3.14 runs in the official HA images. Docker is required; no local virtualenv or live installation is needed. `devtools/validation.json` holds the deliberate runtime/tooling matrix: HA 2026.11.0 with aiohomekit 4.0.1, pinned coverage/Ruff/Node/hassfest, and strict mypy 2.3.1 on HA 2026.11.0.
 
 ```sh
 sh scripts/validate.sh
 ```
 
-This runs working-content checks, repository/wiki contracts, host tooling/artifact tests, spelling and workflow syntax checks, both HA suites with exact coverage gates, strict typing, the 54-rule quality evidence audit, pinned hassfest, Ruff and Node behavior tests. Containers run without networking and mount source read-only. Reports go outside the source tree. Public tooling-image/package downloads during image construction require network access; test execution does not. `sh scripts/validate_automation.sh` runs the spelling/actionlint/metadata subset independently.
+This runs working-content checks, repository/wiki contracts, host tooling/artifact tests, spelling and workflow syntax checks, the HA suite with exact coverage gates, strict typing, the 54-rule quality evidence audit, pinned hassfest, Ruff and Node behavior tests. Containers run without networking and mount source read-only. Reports go outside the source tree. Public tooling-image/package downloads during image construction require network access; test execution does not. `sh scripts/validate_automation.sh` runs the spelling/actionlint/metadata subset independently.
 
 ## Focused commands
 
@@ -34,7 +34,7 @@ The image exposes the actual HA source through `MYPYPATH`. It checks every packa
 
 ## Exact coverage policy
 
-Every integration Python module must have **zero missing statements, zero missing branches and zero excluded lines** on both HA versions. The checker compares the report against the complete on-disk module inventory and uses integer miss counts rather than rounded percentages. No tolerated-miss baseline remains. New modules enter the same gate automatically. Background task exceptions fail the runner even if unittest reports no failures.
+Every integration Python module must have **zero missing statements, zero missing branches and zero excluded lines** on the supported HA runtime. The checker compares the report against the complete on-disk module inventory and uses integer miss counts rather than rounded percentages. No tolerated-miss baseline remains. New modules enter the same gate automatically. Background task exceptions fail the runner even if unittest reports no failures.
 
 The credential-panel Node suite separately requires **100% lines, branches and functions** for the production JavaScript. It simulates HA authentication, selected files, field input, size limits, session errors, server/network refusal, clearing secrets and removing the nonce.
 
@@ -63,4 +63,6 @@ Four isolated issue/PR metadata jobs additionally receive `issues: write`, with 
 
 `release-candidate.yml` builds a scanned development archive, SHA-256 sidecar and provenance tied to an exact clean source commit. `release-assets.yml` calls that builder, downloads its artifact and checks source identity, checksum, version, archive entries and component/licence boundaries. Both are manual, read-only artifact workflows. They do not create tags, publish releases, attach public assets or deploy. Wiki publication remains a separate authorised Git operation. See [repository standards](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md) for the complete Enphase workflow comparison.
 
-After validation succeeds, a separate Codecov job downloads this run's coverage artifact and uploads only `coverage.xml` from each HA version. The `CODECOV_TOKEN` secret is scoped to the pinned upload action and is never passed to validation or pull-request runs. Uploads run only on this repository's trusted `main`; forks skip reporting. The job checks out source without persisted Git credentials and executes no repository-authored shell commands. Uploader integrity verification remains enabled. Codecov configuration uses 100% project/patch targets; the exact local per-module and JavaScript gates remain authoritative for every pull request. The public badge reports Python integration coverage, while JavaScript is gated separately.
+After validation succeeds, a separate Codecov job downloads this run's coverage artifact and uploads only `coverage.xml` from the supported HA runtime. The `CODECOV_TOKEN` secret is scoped to the pinned upload action and is never passed to validation or pull-request runs. Uploads run only on this repository's trusted `main`; forks skip reporting. The job checks out source without persisted Git credentials and executes no repository-authored shell commands. Uploader integrity verification remains enabled. Codecov configuration uses 100% project/patch targets; the exact local per-module and JavaScript gates remain authoritative for every pull request. The public badge reports Python integration coverage, while JavaScript is gated separately.
+
+Deterministic performance regressions in `test_performance_storage.py` and `test_performance_publication.py` cover seven simulated days of audits, protected journal writes/fsyncs, 64-record defensive-copy isolation, and actual HA entity reports at 1, 16 and 64 devices. They compare operation counts rather than machine-dependent timing thresholds. Pairing checkpoints and fresh report verification remain mandatory.

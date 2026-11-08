@@ -8,7 +8,7 @@
 
 Discover HomePod temperature and humidity sensors, adopt existing native sensors, and manage dedicated sensor access with optional pairing recovery.
 
-Requires **Home Assistant 2026.10.0 or newer**. Install through Marketplace on HA 2026.11+, or HACS on HA 2026.10.
+Requires **Home Assistant 2026.11.0 or newer**. Install through the built-in Marketplace.
 
 ## Common tasks
 

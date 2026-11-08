@@ -14,7 +14,7 @@ Have your controller credentials ready before starting. Follow the [credential e
 
 ## Installation
 
-The integration requires **Home Assistant 2026.10.0+**. Use built-in Marketplace on **2026.11+**, or HACS on **2026.10**.
+The integration requires **Home Assistant 2026.11.0+** and installs through the built-in Marketplace.
 
 ### Home Assistant Marketplace — HA 2026.11+
 
@@ -25,14 +25,6 @@ The integration requires **Home Assistant 2026.10.0+**. Use built-in Marketplace
 3. Open **HomePod Sensor Link**, select **Install**, review the offered version and confirm.
 4. Follow any restart prompt. Continue the integration setup prompt, or open **Settings → Devices & services → Add integration → HomePod Sensor Link**.
 5. Follow **Guided flow** below to select devices and import credentials.
-
-### HACS — HA 2026.10
-
-1. With HACS installed, [open HomePod Sensor Link in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=barneyonline&repository=ha-homepod-sensor-link&category=integration). Add the custom repository as **Integration** when prompted.
-2. Open the repository, download the offered version and restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration → HomePod Sensor Link**, then follow **Guided flow** below.
-
-The older HACS repository link opens Marketplace on HA 2026.11+. Do not install a second copy alongside the Marketplace version.
 
 ## Guided flow
 
