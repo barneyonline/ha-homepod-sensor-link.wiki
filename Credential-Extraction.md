@@ -60,7 +60,7 @@ Use an Apple silicon Mac signed into the Apple Account that manages the HomePods
    git checkout --detach a2e668c2b7ec5fbaeea431dc47e7e0b6c73da605
    ```
 
-4. Switch the downloaded package's dependency URLs to HTTPS, then build. This changes only that local checkout:
+4. Switch the dependency URLs to HTTPS, then build:
 
    ```sh
    sed -i '' 's|git@github.com:pvieito/|https://github.com/pvieito/|g' Package.swift
@@ -173,9 +173,9 @@ CSV headers must include `Account`, `Password` and `App / Group`. Each row's gro
 | Controller identity | `iOSPairingId` | 128 hexadecimal characters: public key followed by the 64-character private seed, without a separator |
 | Paired accessory | `AccessoryPairingID` | 64-character public key (`AccessoryLTPK`) |
 
-For JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `AccessoryPairingID` and `AccessoryLTPK`. Optional `iOSDeviceLTPK` must match the derived public key. These protocol field names also apply to macOS exports. Keep identifiers exactly as exported. [Accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats), [field reference](https://github.com/pseudorandomuser/KeychainKit#extract-information-from-dump).
+For JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `AccessoryPairingID` and `AccessoryLTPK`. Optional `iOSDeviceLTPK` must match the derived public key. Keep identifiers exactly as exported. [Accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats), [field reference](https://github.com/pseudorandomuser/KeychainKit#extract-information-from-dump).
 
-**Stop if records are missing, blank or show `N bytes (binary)`.** The [reader](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/Sources/Services/KeychainStore.swift) substitutes that placeholder for non-text secrets; it is not a key. Do not guess identities or substitute public keys for private seeds.
+**Stop if records are missing, blank or show `N bytes (binary)`.** The export must contain the hexadecimal key values described above.
 
 ## Import into Home Assistant
 

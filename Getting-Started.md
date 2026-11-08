@@ -52,26 +52,26 @@ Typed JSON:
 }
 ```
 
-The text placeholders are deliberately not usable credentials. An optional controller `iOSDeviceLTPK` is checked against the derived public key. A single JSON record containing these four fields and optional controller public key is also supported.
+An optional controller `iOSDeviceLTPK` is checked against the derived public key. A single JSON record containing these four fields and optional controller public key is also supported.
 
-The selected CSV format requires `Account`, `Password`, `App / Group` columns. Every row must belong to `com.apple.hap.pairing`. Printable 128-hex-character identity payloads contain public key followed by private seed; 64-character accessory payloads are public pins. Conflicting duplicates, wrong public/private pairs, unrelated password rows, binary placeholders and oversized exports are rejected without echoing values. Upload cap: 128 KiB; up to 64 controller and accessory records. Keep exports minimal.
+The selected CSV format requires `Account`, `Password`, `App / Group` columns. Every row must belong to `com.apple.hap.pairing`. Controller identity values contain 128 hexadecimal characters: the public key followed by the private seed. Accessory public keys contain 64 hexadecimal characters. Upload cap: 128 KiB; up to 64 controller and accessory records.
 
-The exact exported accessory identifier spelling is retained for Pair Verify, whose comparison is case-sensitive. Normalised IDs are used only for discovery/deduplication. Native-entry pins are read from HA’s existing public config-entry interface; native private keys are never copied to a new entity or altered.
+Keep accessory identifiers exactly as exported; authentication compares them case-sensitively.
 
 ## Recovery, freshness and credentials
 
-Recovery is on by default but cannot act without a verified, separately trusted administrator credential. It preserves the existing five-minute fresh checks, three confirmed failures spanning ten minutes, ten-minute startup grace, one repair per hour and three per rolling day. Network, discovery and cleanup-only failures never authorise repair. Pending native reloads persist and retry at most three times per rolling hour without re-adding an accepted pairing.
+Recovery is on by default and requires a verified administrator credential. Checks run every five minutes. Repair requires three confirmed authentication failures spanning ten minutes, with a ten-minute startup grace and limits of one repair per hour and three per rolling day. Network, discovery and cleanup-only failures do not trigger repair. Pending native reloads retry at most three times per rolling hour.
 
-New controllers have User permission; adopted native controllers retain their pinned permission. Recovery restores exactly the pinned HA row and permission. Identity/key/permission mismatches fail closed.
+New controllers have User permission; adopted native controllers retain their existing permission. Recovery restores the saved HA pairing and permission. Identity, key or permission mismatches block recovery.
 
-For new entities, values become unavailable when their verified sample is stale or setup is not ready; native adoption also requires recent numeric reports. Recovery success requires actual reports after reload/publication. An unchanged temperature still has a heartbeat; the optional `blueprints/automation/homepod_sensor_link/heartbeat-watchdog.yaml` blueprint lets you select diagnostic entities.
+For newly provisioned sensors, measurements become unavailable when their sample is stale or setup is incomplete. An unchanged temperature can still be a fresh reading. Use the optional [heartbeat blueprint](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) to monitor check timestamps.
 
 The imported administrator identity is retained while setup is incomplete or recovery is enabled. After completed monitoring-only setup it is removed from the private record; the dedicated HA private key remains for reads. Enabling recovery again requires re-import and verification against the retained public administrator pin.
 
 ## Reconfigure and removal
 
-One integration entry manages all devices. Reconfigure offers Add/import and Manage actions: Resume, Cancel, enable/disable recovery, and Remove. Explicitly prepared additions appear without reloading healthy devices. Device removal stops its work, deletes its credentials and recovery state, and leaves other devices intact. A registry row referenced by a foreign entity is retained to preserve that link. Integration removal automatically deletes all owned credentials, journals and recovery history, including when setup failed. Unload/reload preserves data.
+One integration entry manages all devices. Reconfigure offers Add/import and Manage actions: Resume, Cancel, enable/disable recovery, and Remove. Added devices appear without reloading healthy devices. Removing a device deletes its credentials and recovery state; other devices continue working. Removing the integration deletes all its credentials and recovery history. Unload/reload preserves data.
 
-Confirmed administrator rejection can start HA’s reauthentication flow. Continue from a local administrator session and re-import the existing pinned identity. Reauthentication cannot rotate pins, reset limits or claim success for an unmatched/blocked device. Repairs explain actionable credential, sensor-access, competing-engine or check failures; ordinary unload preserves those issues.
+If HA requests reauthentication, continue from a local administrator session and re-import the existing controller identity. Check **Settings → System → Repairs** for credential, sensor-access or conflicting recovery-engine issues.
 
 Removal leaves on-device pairings, native HomeKit entries and their measurement history intact. Delete any external backup or export copies separately when no longer needed. Deleting and re-adding the integration starts fresh repair counters and cooldown history; ordinary restarts preserve them.

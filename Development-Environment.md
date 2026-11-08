@@ -6,7 +6,7 @@
 
 # Development environment
 
-Python 3.14 runs in the official HA images. Docker is required; no local virtualenv or live installation is needed. `devtools/validation.json` holds the deliberate runtime/tooling matrix: HA 2026.11.0 with aiohomekit 4.0.1, pinned coverage/Ruff/Node/hassfest, and strict mypy 2.3.1 on HA 2026.11.0.
+Validation runs Python 3.14 in the official HA images and requires Docker. `devtools/validation.json` pins HA 2026.11.0 with aiohomekit 4.0.1, coverage, Ruff, Node, hassfest and mypy 2.3.1.
 
 ```sh
 sh scripts/validate.sh
@@ -30,11 +30,11 @@ Strict typing uses the image built by full validation:
 docker run --rm --network none -v "$PWD:/project:ro" -w /project --entrypoint mypy homepod-link-quality:2026.11.0 --cache-dir /tmp/homepod-link-mypy custom_components/homepod_sensor_link
 ```
 
-The image exposes the actual HA source through `MYPYPATH`. It checks every packaged module with strict options and no blanket missing-import suppression, disabled errors or excluded modules. Dynamic HAP/storage dictionaries are validated at boundaries; lifecycle objects, callbacks, collections, readings, config-entry runtime data and coordinator snapshots are typed. Narrow callable casts describe aiohomekit's incompletely annotated public methods. See [dependencies](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md).
+The image exposes HA source through `MYPYPATH` and checks every packaged module with strict options. Dynamic HAP/storage dictionaries are validated at boundaries. Narrow callable casts describe aiohomekit's incompletely annotated public methods. See [dependencies](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md).
 
 ## Exact coverage policy
 
-Every integration Python module must have **zero missing statements, zero missing branches and zero excluded lines** on the supported HA runtime. The checker compares the report against the complete on-disk module inventory and uses integer miss counts rather than rounded percentages. No tolerated-miss baseline remains. New modules enter the same gate automatically. Background task exceptions fail the runner even if unittest reports no failures.
+Every integration Python module must have **zero missing statements, zero missing branches and zero excluded lines** on the supported HA runtime. The checker compares integer miss counts against the complete module inventory, including new modules. Background task exceptions also fail validation.
 
 The credential-panel Node suite separately requires **100% lines, branches and functions** for the production JavaScript. It simulates HA authentication, selected files, field input, size limits, session errors, server/network refusal, clearing secrets and removing the nonce.
 
@@ -47,7 +47,7 @@ docker run --rm --network none -v "$PWD:/project:ro" -w /project --entrypoint py
 docker run --rm --network none -v "$PWD:/project:ro" -w /project --entrypoint python homepod-link-quality:2026.11.0 scripts/validate_quality_scale.py --require-release-ready
 ```
 
-The Git audit checks working files, staged content and reachable history, and requires actual Git metadata. Use generated identities in tests and keep real credentials, backups and household data out of source and reports.
+The public-content audit checks working files, staged content and reachable Git history. Use generated identities in tests and keep real credentials, backups and household data out of source and reports.
 
 ## Documentation and automation
 
@@ -57,12 +57,12 @@ Banner source images remain under `docs/images/wiki/` in the integration reposit
 
 The [contribution guide](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md) contains repository validation, dependency and quality policies.
 
-Every workflow defaults to `contents: read`; validation, reporting and package jobs retain read-only repository access. `validate.yml` keeps its existing `local`, `platinum` and `release` readiness modes. Standalone workflows add spelling/actionlint, current hassfest, HACS and quality-evidence checks. HACS uses only the job's read-only GitHub token in the pinned validator; it executes no repository integration code. It reads public repository metadata, so its check requires network access, unlike the runtime tests. Dependabot proposes weekly Action updates.
+Workflows default to `contents: read`. `validate.yml` provides `local`, `platinum` and `release` readiness modes. Standalone workflows add spelling/actionlint, hassfest, HACS and quality-evidence checks. The HACS validator reads public repository metadata and requires network access. Dependabot proposes weekly Action updates.
 
-Four isolated issue/PR metadata jobs additionally receive `issues: write`, with `pull-requests: write` only for PR assignment/review. They check out literal trusted `main` with no persisted credentials. The sole `pull_request_target` workflow never checks out or executes PR-head code. Issue text is parsed as bounded data and never inserted into shell/code or logged; attachments are never fetched. Unrelated labels/comments are preserved, and only the bot's own guidance marker can be updated. Label and guidance workflows independently handle form events, because token-generated label events do not launch other workflows. Manual dispatch always previews; it cannot apply changes. Policy tests use disposable fixtures, including injection, forged-marker and API-failure cases.
+Four issue/PR metadata jobs receive `issues: write`, with `pull-requests: write` for PR assignment/review. They run trusted `main` code; `pull_request_target` does not execute PR-head code. Label and guidance workflows independently handle form events because token-generated label events do not launch other workflows. Manual dispatch previews changes. Policy tests cover injection, forged markers and API failures.
 
-`release-candidate.yml` builds a scanned development archive, SHA-256 sidecar and provenance tied to an exact clean source commit. `release-assets.yml` calls that builder, downloads its artifact and checks source identity, checksum, version, archive entries and component/licence boundaries. Both are manual, read-only artifact workflows. They do not create tags, publish releases, attach public assets or deploy. Wiki publication remains a separate authorised Git operation. See [repository standards](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md) for the complete Enphase workflow comparison.
+`release-candidate.yml` builds a scanned archive, SHA-256 sidecar and provenance tied to a clean source commit. `release-assets.yml` calls that builder and verifies the artifact’s source identity, checksum, version, entries and licence boundaries. Both workflows run manually and produce artifacts for release preparation.
 
-After validation succeeds, a separate Codecov job downloads this run's coverage artifact and uploads only `coverage.xml` from the supported HA runtime. The `CODECOV_TOKEN` secret is scoped to the pinned upload action and is never passed to validation or pull-request runs. Uploads run only on this repository's trusted `main`; forks skip reporting. The job checks out source without persisted Git credentials and executes no repository-authored shell commands. Uploader integrity verification remains enabled. Codecov configuration uses 100% project/patch targets; the exact local per-module and JavaScript gates remain authoritative for every pull request. The public badge reports Python integration coverage, while JavaScript is gated separately.
+After validation succeeds on `main`, a separate Codecov job uploads the runtime’s `coverage.xml`. `CODECOV_TOKEN` is scoped to the upload action. Codecov uses 100% project/patch targets. The public badge reports Python integration coverage; JavaScript coverage is checked separately.
 
 Deterministic performance regressions in `test_performance_storage.py` and `test_performance_publication.py` cover seven simulated days of audits, protected journal writes/fsyncs, 64-record defensive-copy isolation, and actual HA entity reports at 1, 16 and 64 devices. They compare operation counts rather than machine-dependent timing thresholds. Pairing checkpoints and fresh report verification remain mandatory.

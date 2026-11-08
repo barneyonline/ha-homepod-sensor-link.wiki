@@ -12,13 +12,13 @@ Check that HA and the HomePods are reachable on the local network and that your 
 
 ## Credential import is refused
 
-Use an authenticated HA administrator on the local network. Cloud access and remote/wrong-user/expired import sessions are rejected before body bytes are read. Trusted proxies must preserve the real client address. Open a new import link if its ten-minute grant expired.
+Use an HA administrator session on the local network. Import links expire after ten minutes and are tied to the user who started setup. Open a new link if needed. Trusted proxies must preserve the real client address.
 
-Import only selected HAP rows or the documented JSON/fields. A private controller seed requires its controller ID plus the accessory ID/public pin. A HomeKit setup code cannot replace them. Binary placeholders, unrelated password groups, inconsistent public/private keys, oversized exports and conflicting records are rejected. Check the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) for the required fields. Do not post input data to an issue.
+Check the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) for the required controller and accessory fields. Use selected HAP rows or the documented JSON format, within the 128 KiB upload limit. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
 
 ## Setup is pending after restart
 
-The integration first checks the saved identity without writing. Select Reconfigure → Manage → Resume when ready to authorise another pending onboarding write. It reuses the same dedicated controller identity. An accepted pairing is inspected rather than blindly added again. Cancel keeps the setup paused. Ready devices continue independently.
+Select **Reconfigure → Manage existing devices → Resume** to continue setup with the saved controller identity. **Cancel** keeps setup paused. Ready devices continue independently.
 
 ## Recovery is waiting or blocked
 
@@ -31,11 +31,11 @@ The integration first checks the saved identity without writing. Select Reconfig
 | Identity/key/permission mismatch | Investigate the exact device and imported identity; Resume cannot replace the pin |
 | Competing recovery engine | Remove/disable the conflicting helper using its own supported process before using this one |
 
-Do not remove/re-add the integration merely to evade a limit: removal deliberately deletes its credentials and recovery history and does not revoke on-device pairings.
+Removing and re-adding the integration deletes saved credentials and recovery history, requiring setup again. Wait for the recovery window instead.
 
 ## Readings are missing or unchanged
 
-An unchanged numeric value can still be a fresh reading. Inspect completed check timestamps and diagnostic status. New sensor access is complete only after fresh authenticated values are published by both actual measurement entities. Existing adopted sensors retain native ownership; check that native entry’s status too.
+An unchanged numeric value can still be a fresh reading. Inspect completed check timestamps and diagnostic status. For adopted sensors, check the native HomeKit Device entry’s status too.
 
 ## Reporting a problem
 
