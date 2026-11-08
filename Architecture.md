@@ -13,7 +13,7 @@ The `homepod_sensor_link` integration uses one config entry to manage per-device
 | Module | Responsibility |
 |---|---|
 | `config_flow.py` | Discovery, per-device recovery defaults, import handoff, cancellable progress and device management |
-| `ui.py`, `frontend/import.js` | Local administrator-only CSV/JSON/field import, bounded memory, user/flow-bound expiring grants |
+| `ui.py`, `config_flow.py` | Local administrator-only native CSV/JSON/field forms and flow ownership |
 | `importer.py` | Strict export parsing, derived public-key validation, exact accessory-ID spelling |
 | `vault.py`, `secure_storage.py` | Owner-checked private journal, atomic drained writes, cancellation checkpoints and automatic purge |
 | `provisioning.py` | Read-only identity matching and persisted-before-write dedicated User commissioning |
@@ -30,9 +30,9 @@ Adopted sensors retain their native `homekit_controller` entries, entities and h
 
 A dedicated HA panel sends the selected export directly to an authenticated view. The server checks the authenticated user, administrator permission, HA-resolved local peer and non-Cloud context **before reading body bytes**. Session grants are short-lived, bound to the owner/flow, and carried in the URL fragment. Credential payloads stay out of browser local storage and URLs.
 
-Uploads are capped at 128 KiB with a streaming limit and timeout. Each grant accepts one upload at a time; a concurrent upload receives HTTP 409 before body processing. Failure or cancellation releases the grant for retry. Raw exports remain in memory and are removed on consumption, expiration, abort and shutdown.
+Pasted exports are capped at 128 KiB. Native Home Assistant credential forms are bound to the initiating local administrator. Overlapping submissions reuse the existing verification task; parsed credentials stay in memory until consumed or flow removal.
 
-The parser supports typed JSON, a single complete pairing record, and selected HAP CSV rows. Unknown groups, mismatched key pairs, conflicting records and binary placeholders fail with a controlled error. Source identities are tried at most three per selected device. Only read-only probes run during matching. Discovery endpoints are untrusted hints; Pair Verify checks the supplied accessory pin before trusting a peer. Canonical IDs deduplicate; exact exported ID spelling is retained in the actual HAP pairing dictionary.
+The parser supports typed JSON, a single complete pairing record, aiohomekit pairing dictionaries keyed by accessory ID, and selected HAP CSV rows. Unknown groups, mismatched key pairs, conflicting records and binary placeholders fail with a controlled error. Source identities are tried at most three per selected device. Only read-only probes run during matching. Discovery endpoints are untrusted hints; Pair Verify checks the supplied accessory pin before trusting a peer. Canonical IDs deduplicate; exact exported ID spelling is retained in the actual HAP pairing dictionary.
 
 ## Durable onboarding
 
@@ -59,3 +59,5 @@ Per-device removal first stops that device’s work, deletes its private record/
 ## Testing
 
 Tests exercise HA classes and entity publication with networking disabled and generated disposable identities. See the [development guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Development-Environment) for the runtime matrix, coverage policy and validation commands.
+
+Directed discovery from explicit export address hints uses bounded temporary UDP reply sockets. It decodes fresh HAP DNS-SD records without altering HA’s shared zeroconf cache; normal multicast discovery and HAP sessions continue to use HA’s instance. All temporary sockets close on success, timeout, error or cancellation.

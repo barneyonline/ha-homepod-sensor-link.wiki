@@ -162,7 +162,7 @@ Open the integration's local import link and expand **Or enter controller creden
 
 The controller record contains the public key first and private seed second: either two 64-character halves separated by `+`, or 128 hexadecimal characters joined together. Remove display quotes and a leading `0x` if present; copy only the private half into **Controller private key**. Keep identifier spelling unchanged. If the format differs or a key is missing, do not guess.
 
-For multiple HomePods, put only the selected identities and accessories into the [accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats) and upload that file. The raw KeychainTool text dump is not an accepted import format. After completing setup, remove unnecessary dump/export copies and clear any copied keys from the clipboard. Do not follow the upstream instructions for editing HA's `.storage/core.config_entries`.
+For multiple HomePods, put only the selected identities and accessories into the [accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats) and paste that export into the native setup form. The raw KeychainTool text dump is not an accepted import format. After completing setup, remove unnecessary dump/export copies and clear any copied keys from the clipboard. Do not follow the upstream instructions for editing HA's `.storage/core.config_entries`.
 
 ## Check the exported fields
 
@@ -180,8 +180,8 @@ For JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `
 ## Import into Home Assistant
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add/import**. Select your HomePods.
-2. From a **local HA administrator session**, open the supplied import link. Upload the selected CSV/accepted JSON, or expand **Or enter controller credentials**.
-3. Return to setup and continue. HA checks identities, key pairs, pins and permissions. Confirm fresh temperature/humidity readings; follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
+2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the selected file’s contents, or choose **Enter controller credentials** for the masked private-key form.
+3. Submit the native form. HA checks identities, key pairs, pins and permissions. Confirm fresh temperature/humidity readings; follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
 4. Remove unnecessary export copies after successful setup. Keep backups protected. Never share keys, exports, backups, identifiers or unreviewed logs.
 
 If blocked, report only application/OS versions, record counts and the integration's controlled error code.
