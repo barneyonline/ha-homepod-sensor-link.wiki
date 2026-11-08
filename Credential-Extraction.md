@@ -151,7 +151,7 @@ Use an Apple silicon Mac signed into the Apple Account that manages the HomePods
 
 ### 5. Copy the fields into HomePod Sensor Link
 
-Open the integration's local import link and expand **Or enter controller credentials**. Use these values from the dump:
+In HomePod Sensor Link's native Home Assistant setup dialog, choose **Enter controller credentials**. Use these values from the dump:
 
 | Import field | Value to copy |
 |---|---|
