@@ -7,7 +7,8 @@
 # Known limitations
 
 - Temperature/humidity sensors require HomePod mini or HomePod (2nd generation), software 16.3+.
-- Required HomeKit records may be missing from an export or unavailable as usable text. The integration accepts credentials you provide; it does not extract them.
+- Required HomeKit records may be missing from an export or unavailable as usable text. The HA integration accepts credentials you provide; the optional macOS extraction wizard is a separate user-run tool.
+- The macOS wizard requires an Apple silicon Mac, Python 3.9+, Xcode or its Command Line Tools and a valid Apple Development certificate. Compilation and synthetic conversion/cleanup are tested; real signing, extraction and HomePod authentication remain unverified. SIP/AMFI changes and restarts are manual.
 - Native HomeKit Device has no supported prepared-credential import in the tested HA versions. Existing native entries are adopted untouched; new measurements are owned by this integration.
 - A dedicated User pairing reduces administrator authority but is not an accessory-enforced temperature-only capability.
 - HTTP import sends credentials without encryption; use HTTPS to protect them in transit.

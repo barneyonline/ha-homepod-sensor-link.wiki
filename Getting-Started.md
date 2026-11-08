@@ -12,6 +12,8 @@ You need a HomePod mini or HomePod (2nd generation) running software 16.3 or new
 
 Have your controller credentials ready before starting. Follow the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare the fields or selected export needed during setup.
 
+On an Apple silicon Mac, the [guided extraction wizard](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#macos-guided-extraction-wizard) builds our bundled helper and creates the selected JSON automatically. Choose records by menu number without copying individual keys. Security changes and restarts remain manual; real signing and extraction are still experimental.
+
 ## Installation
 
 The integration requires **Home Assistant 2026.11.0+** and installs through the built-in Marketplace.
@@ -60,6 +62,8 @@ Device names in the screenshots are anonymised.
 After an interrupted setup or restart, open **Reconfigure → Manage existing devices → Resume** for the pending device. **Cancel** pauses its setup. Ready devices continue working independently.
 
 If multicast browsing misses devices, open **Reconfigure → Import pairing export to find missing devices**. Paste your authorised aiohomekit pairing dictionary into the native export form and continue. Current HAP advertisements supply the endpoints; the exported port is never used. Already active devices stay configured and are omitted from the add-device selection.
+
+After setup succeeds, delete the generated JSON/export file or move it to secure encrypted storage, and clear copied credentials from the clipboard. The macOS wizard removes its temporary key dump only after verifying the saved JSON; it retains signing certificates and original HomeKit records.
 
 ## Accepted credential formats
 
