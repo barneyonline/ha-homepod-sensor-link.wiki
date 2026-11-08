@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Development-Environment-dark.jpg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Development-Environment-light.jpg">
-  <img alt="HomePod Sensor Link — Development Environment" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Development-Environment-light.jpg" width="1800" height="600">
+  <img alt="HomePod Sensor Link — Development Environment" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Development-Environment-light.jpg" width="1800">
 </picture>
 
 # Development environment

@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Completion-Boundaries-dark.jpg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Completion-Boundaries-light.jpg">
-  <img alt="HomePod Sensor Link — Completion Boundaries" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Completion-Boundaries-light.jpg" width="1800" height="600">
+  <img alt="HomePod Sensor Link — Completion Boundaries" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/Completion-Boundaries-light.jpg" width="1800">
 </picture>
 
 # Final scope and completion boundary
