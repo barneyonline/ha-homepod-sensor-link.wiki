@@ -189,30 +189,9 @@ Enter the **backup encryption password** at the hidden prompt. Wait for completi
 
 These commands are for **v0.4.0**, which takes the backup folder as its first argument. Do not substitute a device name or add a `-path` option. [Reviewed command implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768).
 
-<a id="windows-irestore-export-format"></a>
-<a id="macos-irestore-export-format"></a>
-<a id="4-keep-the-export-private"></a>
-<a id="4-import-keychainjson-directly"></a>
-
-## Native irestore JSON import
-
-**Availability:** direct import requires an integration build containing native irestore v0.4.0 JSON support. This addition is currently unreleased; earlier builds reject the raw dump. Documentation publication does not install or release the integration.
-
-The parser was checked against [irestore v0.4.0's implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go) and passed automated tests with synthetic fixtures for binary keys, both attribute encodings, malformed input, device selection and credential lifecycle. Real-backup extraction and HomePod access remain unverified.
-
-The importer reads only non-deleted records in the top-level **`General`** array whose **`agrp`** is exactly **`com.apple.hap.pairing`**. It uses **`_fieldOrder`** and **`_fieldTypes`** to decode string and byte attributes, including **`acct`** and **`agrp`**, and preserves account identifiers exactly. Binary **`v_Data`** is Base64: a 64-byte controller value contains its 32-byte public key followed by its 32-byte private seed; a 32-byte accessory value contains its public key. Leave the exported values and metadata unchanged.
-
-Other groups and keychain categories are discarded. The complete dump and unrelated credentials are never saved in configuration entries, protected credential storage, logs, diagnostics or retained flow state. Only normalized HAP credentials are staged in memory; after device selection, the existing identity, key-pair, administrator-permission and conflict checks decide which credentials can enter the selected devices' protected records. Cancelling the flow clears its staged credentials. Importing a dump does not select every accessory or bypass pairing verification.
-
-The raw irestore JSON limit is **2 MiB of UTF-8 input**. Other supported CSV/JSON exports retain their **128 KiB** limit. Existing limits of at most **64 controller records and 64 accessory records** still apply before duplicate normalization; matching retains its existing limit of three controller candidates per device. Oversized input, malformed metadata/Base64, incomplete keys and conflicting duplicates are rejected, never truncated. If your export exceeds a limit, use a selected HAP export from another documented route; do not truncate the dump or guess an encoding.
-
-The input allowance was checked against **Home Assistant 2026.11.0**: its [text selector](https://github.com/home-assistant/core/blob/2026.11.0/homeassistant/helpers/selector.py) adds no string length cap, and its [HTTP server](https://github.com/home-assistant/core/blob/2026.11.0/homeassistant/components/http/server.py) accepts requests up to 16 MiB. The 2 MiB input cap leaves room for JSON request escaping and the form envelope. A reverse proxy may impose a lower limit.
-
-Keep the raw dump private even though unrelated credentials are discarded during import. Never upload it to an issue, paste it into a support chat or include it in screenshots. After successful setup, delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder, or retain them only in secure encrypted storage. Clear the clipboard and keep the original backup encrypted.
-
 ## Check the exported fields
 
-**iPhone Backup Explorer:** check the selected CSV before importing. **macOS extraction wizard:** the generated JSON is ready to import. For irestore, paste `keychain.json` unchanged using the [Windows instructions](#windows-irestore-export-format); do not convert its Base64 values to the CSV fields below. Raw helper text is not an HA import format.
+**iPhone Backup Explorer:** check the selected CSV before importing. **macOS extraction wizard:** the generated JSON is ready to import. For irestore, paste `keychain.json` unchanged using the [import instructions](#import-into-home-assistant); do not convert its Base64 values to the CSV fields below. Raw helper text is not an HA import format.
 
 CSV headers must include `Account`, `Password` and `App / Group`. Each row's group must be `com.apple.hap.pairing`.
 
@@ -224,6 +203,12 @@ CSV headers must include `Account`, `Password` and `App / Group`. Each row's gro
 For typed JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `AccessoryPairingID` and `AccessoryLTPK`. Optional `iOSDeviceLTPK` must match the derived public key. Keep identifiers exactly as exported. [Accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats), [field reference](https://github.com/pseudorandomuser/KeychainKit#extract-information-from-dump).
 
 **Stop if selected CSV/manual fields are missing, blank or show `N bytes (binary)`.** These formats require the hexadecimal key values described above. Native irestore JSON instead contains Base64 binary values and its original type metadata; import that file unchanged.
+
+<a id="windows-irestore-export-format"></a>
+<a id="macos-irestore-export-format"></a>
+<a id="4-keep-the-export-private"></a>
+<a id="4-import-keychainjson-directly"></a>
+<a id="native-irestore-json-import"></a>
 
 ## Import into Home Assistant
 
