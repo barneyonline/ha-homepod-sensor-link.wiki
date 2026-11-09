@@ -146,13 +146,7 @@ Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0)
 
 ### 1. Download irestore for Windows
 
-From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC and `checksums.txt`:
-
-| Windows computer | Archive |
-|---|---|
-| Intel/AMD 64-bit | `irestore_0.4.0_windows_amd64.tar.gz` |
-| ARM64 | `irestore_0.4.0_windows_arm64.tar.gz` |
-| 32-bit | `irestore_0.4.0_windows_386.tar.gz` |
+From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC.
 
 In PowerShell, compare `Get-FileHash "C:\path\to\archive.tar.gz" -Algorithm SHA256` with the matching entry in `checksums.txt`. Stop if they differ.
 
