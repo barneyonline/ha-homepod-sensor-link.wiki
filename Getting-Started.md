@@ -61,18 +61,16 @@ If multicast browsing misses devices, open **Reconfigure → Import pairing expo
 
 ## Recovery, freshness and credentials
 
-Recovery is on by default and requires a verified administrator credential. Checks run every five minutes. Repair requires three confirmed authentication failures spanning ten minutes, with a ten-minute startup grace and limits of one repair per hour and three per rolling day. Network, discovery and cleanup-only failures do not trigger repair. Pending native reloads retry at most three times per rolling hour.
+Automatic recovery is enabled by default and requires administrator credentials. The integration checks connections every five minutes and attempts repair after repeated authentication failures. Network or discovery problems do not trigger pairing repairs.
 
-New controllers have User permission; adopted native controllers retain their existing permission. Recovery restores the saved HA pairing and permission. Identity, key or permission mismatches block recovery.
+Sensors created by the integration show as unavailable while setup is incomplete or readings are stale. An unchanged temperature can still be a fresh reading. The optional [heartbeat blueprint](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) helps monitor connection checks.
 
-For newly provisioned sensors, measurements become unavailable when their sample is stale or setup is incomplete. An unchanged temperature can still be a fresh reading. Use the optional [heartbeat blueprint](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) to monitor check timestamps.
-
-The imported administrator identity is retained while setup is incomplete or recovery is enabled. After completed monitoring-only setup it is removed from the private record; the dedicated HA private key remains for reads. Enabling recovery again requires re-import and verification against the retained public administrator pin.
+Administrator credentials are kept while setup is incomplete or recovery is enabled. Once setup finishes with recovery disabled, they are removed. Enabling recovery later requires importing them again.
 
 ## Reconfigure and removal
 
-One integration entry manages all devices. Reconfigure offers Add/import and Manage actions: Resume, Cancel, enable/disable recovery, and Remove. Added devices appear without reloading healthy devices. Removing a device deletes its credentials and recovery state; other devices continue working. Removing the integration deletes all its credentials and recovery history. Unload/reload preserves data.
+Use **Reconfigure** to add devices, resume or cancel incomplete setup, change recovery settings, or remove devices. Each device can be managed without interrupting the others.
 
-If HA requests reauthentication, continue from a local administrator session and re-import the existing controller identity. Check **Settings → System → Repairs** for credential, sensor-access or conflicting recovery-engine issues.
+If prompted to update the integration's credentials, re-import your controller credentials from a local administrator session. Check **Settings → System → Repairs** for issues that need attention.
 
-Removal leaves on-device pairings, native HomeKit entries and their measurement history intact. Delete any external backup or export copies separately when no longer needed. Deleting and re-adding the integration starts fresh repair counters and cooldown history; ordinary restarts preserve them.
+Removing a device deletes its stored credentials and recovery history. Removing the integration does this for all its devices. Existing HomeKit pairings, native HomeKit entries and their sensor history are kept. External backups and exports must be deleted separately. Restarting Home Assistant preserves the integration's data.
