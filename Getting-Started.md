@@ -59,29 +59,6 @@ After an interrupted setup or restart, open **Reconfigure → Manage existing de
 
 If multicast browsing misses devices, open **Reconfigure → Import pairing export to find missing devices**. Paste your authorised aiohomekit pairing dictionary into the native export form and continue. Current HAP advertisements supply the endpoints; the exported port is never used. Already active devices stay configured and are omitted from the add-device selection.
 
-## Accepted credential formats
-
-Typed JSON:
-
-```json
-{
-  "controllers": [
-    {"iOSPairingId": "exported-controller-id", "iOSDeviceLTSK": "exported-32-byte-seed-as-hex"}
-  ],
-  "accessories": [
-    {"AccessoryPairingID": "exact-exported-accessory-id", "AccessoryLTPK": "exported-32-byte-public-key-as-hex"}
-  ]
-}
-```
-
-An optional controller `iOSDeviceLTPK` is checked against the derived public key. A single JSON record containing these four fields and optional controller public key is also supported.
-
-An aiohomekit JSON dictionary keyed by `AccessoryPairingID` is also accepted. Each value contains the same controller and accessory fields. Optional `AccessoryIP` and `AccessoryIPs` literal unicast addresses are deduplicated into at most 64 directed DNS-SD queries; invalid, loopback, multicast, unspecified and link-local hints are ignored. `AccessoryPort` and `Connection` are accepted historical metadata and are unused. Discovery never replaces the imported identity pins.
-
-The selected CSV format requires `Account`, `Password`, `App / Group` columns. Every row must belong to `com.apple.hap.pairing`. Controller identity values contain 128 hexadecimal characters: the public key followed by the private seed. Accessory public keys contain 64 hexadecimal characters. Selected CSV/JSON export cap: 128 KiB; up to 64 controller and 64 accessory records. Builds with native irestore v0.4.0 support also accept complete `keychain.json` dumps up to 2 MiB of UTF-8 input, with the same record limits. See [direct irestore import and availability](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#4-import-keychainjson-directly).
-
-Keep accessory identifiers exactly as exported; authentication compares them case-sensitively.
-
 ## Recovery, freshness and credentials
 
 Recovery is on by default and requires a verified administrator credential. Checks run every five minutes. Repair requires three confirmed authentication failures spanning ten minutes, with a ten-minute startup grace and limits of one repair per hour and three per rolling day. Network, discovery and cleanup-only failures do not trigger repair. Pending native reloads retry at most three times per rolling hour.
