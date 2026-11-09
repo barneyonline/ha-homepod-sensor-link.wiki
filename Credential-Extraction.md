@@ -25,7 +25,7 @@ After completing your chosen option, continue to [check the exported fields](#ch
 
 ## Option 1: export from an encrypted iPhone/iPad backup
 
-**Recommended for new extraction.** This route reads an encrypted iPhone/iPad backup and keeps normal macOS security protections enabled. It does not read the Mac's own keychain.
+**Recommended for new extraction.** This route reads an encrypted iPhone/iPad backup and keeps normal macOS security protections enabled.
 
 **You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer V1.4.4](https://github.com/dripster82/IphoneBackupExplorer/releases/tag/V1.4.4).
 
