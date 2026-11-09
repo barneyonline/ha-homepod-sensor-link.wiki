@@ -91,7 +91,7 @@ cd ha-homepod-sensor-link
 bash scripts/macos_homekit_wizard.sh
 ```
 
-Use an existing reviewed checkout if you already have one. Keep the repository checkout in place across reboots. Run `bash scripts/macos_homekit_wizard.sh --help` to see the command summary without starting extraction.
+Run `bash scripts/macos_homekit_wizard.sh --help` to see the command summary without starting extraction.
 
 ### 2. First run: build and save the original settings
 
