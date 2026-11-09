@@ -14,8 +14,6 @@ Have your controller credentials ready before starting. Follow the [credential e
 
 ## Installation
 
-The integration requires **Home Assistant 2026.11.0+** and installs through the built-in Marketplace.
-
 ### Home Assistant Marketplace — HA 2026.11+
 
 [![Open HomePod Sensor Link in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=barneyonline&repository=ha-homepod-sensor-link&category=integration)
