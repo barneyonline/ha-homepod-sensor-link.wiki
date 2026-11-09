@@ -133,8 +133,6 @@ bash scripts/macos_homekit_wizard.sh --restore
 
 This prints the instructions; you perform the privileged commands and restarts yourself. Restore protections even if extraction fails. Do not delete the private working folder before restoration is verified, or overwrite unrelated boot arguments.
 
-Missing, malformed or conflicting records stop automatic conversion. No JSON is created from an invalid dump. Retain any files needed for recovery privately and report only OS/application versions, record counts and controlled error messages.
-
 <a id="windows"></a>
 <a id="irestore-on-windows"></a>
 
