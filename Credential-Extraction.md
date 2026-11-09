@@ -68,7 +68,7 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 
 ## Option 2: direct extraction wizard (macOS)
 
-**Advanced, experimental alternative for direct extraction from an Apple silicon Mac.** Prefer [iPhone Backup Explorer](#macos-iphone-backup-explorer) for extraction with macOS protections enabled.
+**Advanced, experimental alternative for direct extraction from an Apple silicon Mac.**
 
 Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**. The helper source and signing entitlements are included in this repository; it builds against Apple's frameworks without downloading KeychainKit, CodeSignKit or other packages.
 
