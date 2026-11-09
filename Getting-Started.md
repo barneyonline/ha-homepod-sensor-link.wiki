@@ -12,8 +12,6 @@ You need a HomePod mini or HomePod (2nd generation) running software 16.3 or new
 
 Have your controller credentials ready before starting. Follow the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare the fields or selected export needed during setup.
 
-On an Apple silicon Mac, the [guided extraction wizard](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#macos-guided-extraction-wizard) builds our bundled helper and creates the selected JSON automatically. Choose records by menu number without copying individual keys. Security changes and restarts remain manual; real signing and extraction are still experimental.
-
 ## Installation
 
 The integration requires **Home Assistant 2026.11.0+** and installs through the built-in Marketplace.
