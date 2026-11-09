@@ -190,15 +190,6 @@ Enter the **backup encryption password** at the hidden prompt. Wait for completi
 These commands are for **v0.4.0**, which takes the backup folder as its first argument. Do not substitute a device name or add a `-path` option. [Reviewed command implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768).
 
 <a id="windows-irestore-export-format"></a>
-
-### 4. Import the Windows export directly
-
-Open **`keychain.json`** in a local text editor, select all and copy it. From your local HA administrator session over HTTPS, choose **Paste a CSV or JSON export** in HomePod Sensor Link and paste the entire file unchanged. No converter, Python script or manual Base64 decoding is needed. See [native irestore import, availability and limits](#4-import-keychainjson-directly), then the shared [Home Assistant import steps](#import-into-home-assistant).
-
-After successful setup, delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder, or retain them only in secure encrypted storage. Clear the clipboard and keep the original backup encrypted.
-
-If records are missing or irestore rejects the backup, stop. Missing export records do not prove the pairing is absent. Report only the operating-system/tool versions and a reviewed error description; do not include terminal recordings or credential files.
-
 <a id="macos-irestore-export-format"></a>
 <a id="4-keep-the-export-private"></a>
 <a id="4-import-keychainjson-directly"></a>
