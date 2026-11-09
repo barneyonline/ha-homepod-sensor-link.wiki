@@ -16,7 +16,7 @@ Prepare controller credentials on your own device, then import the selected reco
 
 | Option | Recommendation | What you need |
 |---|---|---|
-| [1. Export from an encrypted iPhone/iPad backup](#option-1-export-from-an-encrypted-iphoneipad-backup) | **Preferred route.** No Mac security changes. irestore extraction is experimental; direct JSON import is pending. | An encrypted local backup and its password. Use iPhone Backup Explorer on macOS, or free irestore on macOS or Windows. |
+| [1. Export from an encrypted iPhone/iPad backup](#option-1-export-from-an-encrypted-iphoneipad-backup) | **Preferred route.** No Mac security changes. irestore extraction is experimental. | An encrypted local backup and its password. Use iPhone Backup Explorer on macOS, or free irestore on macOS or Windows. |
 | [2. Use the macOS extraction wizard](#option-2-use-the-macos-extraction-wizard) | **Advanced / experimental.** Temporarily disables SIP and AMFI. | An Apple silicon Mac, developer tools, Python 3.9+ and an Apple Development certificate. |
 
 After completing your chosen option, continue to [check the exported fields](#check-the-exported-fields) and [import into Home Assistant](#import-into-home-assistant).
@@ -28,7 +28,7 @@ After completing your chosen option, continue to [check the exported fields](#ch
 This route reads an encrypted local iPhone/iPad backup. Choose the instructions for your computer:
 
 - **macOS — recommended graphical method:** [iPhone Backup Explorer](#macos-iphone-backup-explorer).
-- **Windows — free command-line export:** [irestore](#macos-and-windows-irestore). Also available on macOS; direct import of its JSON is not yet supported.
+- **Windows — free command-line export:** [irestore](#macos-and-windows-irestore). Also available on macOS.
 
 ### macOS: iPhone Backup Explorer
 
@@ -67,7 +67,7 @@ Continue to [check the exported fields](#check-the-exported-fields), then [impor
 
 [irestore](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) is a free, open-source command-line tool for both platforms. It exports readable keychain records from an encrypted local backup.
 
-> **Experimental — export instructions only:** the Windows/macOS downloads and key export format have been checked against the tool's source. Extraction from a real HomeKit backup and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version. HomePod Sensor Link does not yet import raw irestore JSON directly.
+> **Experimental:** the Windows/macOS downloads and key export format have been checked against the tool's source. Extraction from a real HomeKit backup and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version.
 
 **You need:** an iPhone/iPad with access to the intended HomePods, its cable, the encrypted local backup and its password, and irestore **v0.4.0**. No paid tools or Python installation are required.
 
@@ -143,7 +143,7 @@ These commands are for **v0.4.0**, which takes the backup folder as its first ar
 
 #### 4. Keep the export private
 
-The resulting **`keychain.json`** is an irestore keychain dump, not an accepted HA import format. It contains Base64 binary values under `General` records, alongside their `acct` identifiers and `agrp` access groups. Direct import support is pending; do not paste the raw dump into the integration's current CSV/JSON form.
+The resulting **`keychain.json`** is an irestore keychain dump, not an accepted HA import format. It contains Base64 binary values under `General` records, alongside their `acct` identifiers and `agrp` access groups. Keep the raw dump private.
 
 For current setup, use the [macOS graphical method](#macos-iphone-backup-explorer), or [manual credential entry](#check-the-exported-fields) if you already have the required fields. Exporting with irestore alone does not complete HomePod Sensor Link setup.
 
@@ -234,7 +234,7 @@ Missing, malformed or conflicting records stop automatic conversion. No JSON is 
 
 ## Check the exported fields
 
-**Option 1:** check the selected CSV from iPhone Backup Explorer before importing. Raw irestore JSON is not yet supported. **Option 2:** the wizard creates import-ready JSON automatically, so continue to [import into Home Assistant](#import-into-home-assistant). Raw helper text is not an HA import format.
+**Option 1:** check the selected CSV from iPhone Backup Explorer before importing. For irestore's raw export format, see [Keep the export private](#4-keep-the-export-private). **Option 2:** the wizard creates import-ready JSON automatically, so continue to [import into Home Assistant](#import-into-home-assistant). Raw helper text is not an HA import format.
 
 CSV headers must include `Account`, `Password` and `App / Group`. Each row's group must be `com.apple.hap.pairing`.
 
