@@ -6,7 +6,7 @@
 
 # Controller-key extraction
 
-Prepare controller credentials on your own device, then import the selected records into Home Assistant.
+Prepare controller credentials on your own device, then import selected HAP records or a native irestore keychain JSON export into Home Assistant.
 
 <a id="choose-your-route"></a>
 <a id="choose-an-option"></a>
@@ -66,7 +66,7 @@ Continue to [check the exported fields](#check-the-exported-fields), then [impor
 
 [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) is a free, open-source command-line alternative that reads an encrypted local iPhone/iPad backup.
 
-> **Experimental:** the downloads and key export format have been checked against the tool's source. Extraction from a real HomeKit backup and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version.
+> **Experimental:** the downloads and key export format have been checked against the tool's source. Native JSON import has passed automated synthetic tests; real-backup extraction, end-to-end macOS/Windows use and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version.
 
 **You need:** your iPhone/iPad and cable, an encrypted local backup and its password, and irestore **v0.4.0**. No paid tools or Python installation are required.
 
@@ -110,13 +110,11 @@ These commands are for **v0.4.0**, which takes the backup folder as its first ar
 
 <a id="macos-irestore-export-format"></a>
 
-#### 4. Keep the macOS export private
+#### 4. Import the macOS export directly
 
-The resulting **`keychain.json`** is an irestore keychain dump, not an accepted HA import format. It contains Base64 binary values under `General` records, alongside their `acct` identifiers and `agrp` access groups. Keep the raw dump private.
+Open **`keychain.json`** in a local text editor, select all and copy it. From your local HA administrator session over HTTPS, choose **Paste a CSV or JSON export** in HomePod Sensor Link and paste the entire file unchanged. No converter, Python script or manual Base64 decoding is needed. See [native irestore import, availability and limits](#4-import-keychainjson-directly), then the shared [Home Assistant import steps](#import-into-home-assistant).
 
-For current setup, use [iPhone Backup Explorer](#macos-iphone-backup-explorer), or [manual credential entry](#check-the-exported-fields) if you already have the required fields. Exporting with irestore alone does not complete HomePod Sensor Link setup.
-
-Delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder when no longer needed, or retain the dump in secure encrypted storage. Keep the original backup encrypted.
+After successful setup, delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder, or retain them only in secure encrypted storage. Clear the clipboard and keep the original backup encrypted.
 
 If records are missing or irestore rejects the backup, stop. Missing export records do not prove the pairing is absent. Report only the operating-system/tool versions and a reviewed error description; do not include terminal recordings or credential files.
 
@@ -208,7 +206,7 @@ Missing, malformed or conflicting records stop automatic conversion. No JSON is 
 
 Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
 
-> **Experimental:** the Windows downloads and key export format have been checked against the tool's source. Extraction from a real HomeKit backup and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version.
+> **Experimental:** the Windows downloads and key export format have been checked against the tool's source. Native JSON import has passed automated synthetic tests; real-backup extraction, end-to-end macOS/Windows use and HomePod authentication have not been verified. Some backup formats and device-bound records cannot be read by this version.
 
 **You need:** an iPhone/iPad with access to the intended HomePods, its cable, Apple's **Apple Devices** app or **iTunes**, the encrypted backup password, and irestore **v0.4.0**. No Mac, paid tools or Python installation are required.
 
@@ -271,19 +269,36 @@ These commands are for **v0.4.0**, which takes the backup folder as its first ar
 
 <a id="windows-irestore-export-format"></a>
 
-#### 4. Keep the export private
+#### 4. Import the Windows export directly
 
-The resulting **`keychain.json`** is an irestore keychain dump, not an accepted HA import format. It contains Base64 binary values under `General` records, alongside their `acct` identifiers and `agrp` access groups. Keep the raw dump private.
+Open **`keychain.json`** in a local text editor, select all and copy it. From your local HA administrator session over HTTPS, choose **Paste a CSV or JSON export** in HomePod Sensor Link and paste the entire file unchanged. No converter, Python script or manual Base64 decoding is needed. See [native irestore import, availability and limits](#4-import-keychainjson-directly), then the shared [Home Assistant import steps](#import-into-home-assistant).
 
-For current setup, use [manual credential entry](#check-the-exported-fields) if you already have the required fields. Exporting with irestore alone does not complete HomePod Sensor Link setup.
-
-Delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder when no longer needed, or retain the dump in secure encrypted storage. Keep the original backup encrypted.
+After successful setup, delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder, or retain them only in secure encrypted storage. Clear the clipboard and keep the original backup encrypted.
 
 If records are missing or irestore rejects the backup, stop. Missing export records do not prove the pairing is absent. Report only the operating-system/tool versions and a reviewed error description; do not include terminal recordings or credential files.
 
+<a id="4-keep-the-export-private"></a>
+<a id="4-import-keychainjson-directly"></a>
+
+## Native irestore JSON import
+
+**Availability:** direct import requires an integration build containing native irestore v0.4.0 JSON support. This addition is currently unreleased; earlier builds reject the raw dump. Documentation publication does not install or release the integration.
+
+The parser was checked against [irestore v0.4.0's implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go) and passed automated tests with synthetic fixtures for binary keys, both attribute encodings, malformed input, device selection and credential lifecycle. Real-backup extraction and HomePod access remain unverified.
+
+The importer reads only non-deleted records in the top-level **`General`** array whose **`agrp`** is exactly **`com.apple.hap.pairing`**. It uses **`_fieldOrder`** and **`_fieldTypes`** to decode string and byte attributes, including **`acct`** and **`agrp`**, and preserves account identifiers exactly. Binary **`v_Data`** is Base64: a 64-byte controller value contains its 32-byte public key followed by its 32-byte private seed; a 32-byte accessory value contains its public key. Leave the exported values and metadata unchanged.
+
+Other groups and keychain categories are discarded. The complete dump and unrelated credentials are never saved in configuration entries, protected credential storage, logs, diagnostics or retained flow state. Only normalized HAP credentials are staged in memory; after device selection, the existing identity, key-pair, administrator-permission and conflict checks decide which credentials can enter the selected devices' protected records. Cancelling the flow clears its staged credentials. Importing a dump does not select every accessory or bypass pairing verification.
+
+The raw irestore JSON limit is **2 MiB of UTF-8 input**. Other supported CSV/JSON exports retain their **128 KiB** limit. Existing limits of at most **64 controller records and 64 accessory records** still apply before duplicate normalization; matching retains its existing limit of three controller candidates per device. Oversized input, malformed metadata/Base64, incomplete keys and conflicting duplicates are rejected, never truncated. If your export exceeds a limit, use a selected HAP export from another documented route; do not truncate the dump or guess an encoding.
+
+The input allowance was checked against **Home Assistant 2026.11.0**: its [text selector](https://github.com/home-assistant/core/blob/2026.11.0/homeassistant/helpers/selector.py) adds no string length cap, and its [HTTP server](https://github.com/home-assistant/core/blob/2026.11.0/homeassistant/components/http/server.py) accepts requests up to 16 MiB. The 2 MiB input cap leaves room for JSON request escaping and the form envelope. A reverse proxy may impose a lower limit.
+
+Keep the raw dump private even though unrelated credentials are discarded during import. Never upload it to an issue, paste it into a support chat or include it in screenshots. After successful setup, delete **`keychain.json`**, any **`failed.bin`**, unnecessary copies and the working folder, or retain them only in secure encrypted storage. Clear the clipboard and keep the original backup encrypted.
+
 ## Check the exported fields
 
-**iPhone Backup Explorer:** check the selected CSV before importing. **macOS extraction wizard:** the generated JSON is ready to import. For irestore, see the [macOS export format](#macos-irestore-export-format) or [Windows export format](#windows-irestore-export-format). Raw helper text is not an HA import format.
+**iPhone Backup Explorer:** check the selected CSV before importing. **macOS extraction wizard:** the generated JSON is ready to import. For irestore, paste `keychain.json` unchanged using the [macOS](#macos-irestore-export-format) or [Windows](#windows-irestore-export-format) instructions; do not convert its Base64 values to the CSV fields below. Raw helper text is not an HA import format.
 
 CSV headers must include `Account`, `Password` and `App / Group`. Each row's group must be `com.apple.hap.pairing`.
 
@@ -292,16 +307,16 @@ CSV headers must include `Account`, `Password` and `App / Group`. Each row's gro
 | Controller identity | `iOSPairingId` | 128 hexadecimal characters: public key followed by the 64-character private seed, without a separator |
 | Paired accessory | `AccessoryPairingID` | 64-character public key (`AccessoryLTPK`) |
 
-For JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `AccessoryPairingID` and `AccessoryLTPK`. Optional `iOSDeviceLTPK` must match the derived public key. Keep identifiers exactly as exported. [Accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats), [field reference](https://github.com/pseudorandomuser/KeychainKit#extract-information-from-dump).
+For typed JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `AccessoryPairingID` and `AccessoryLTPK`. Optional `iOSDeviceLTPK` must match the derived public key. Keep identifiers exactly as exported. [Accepted JSON format](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#accepted-credential-formats), [field reference](https://github.com/pseudorandomuser/KeychainKit#extract-information-from-dump).
 
-**Stop if records are missing, blank or show `N bytes (binary)`.** The export must contain the hexadecimal key values described above.
+**Stop if selected CSV/manual fields are missing, blank or show `N bytes (binary)`.** These formats require the hexadecimal key values described above. Native irestore JSON instead contains Base64 binary values and its original type metadata; import that file unchanged.
 
 ## Import into Home Assistant
 
-**All options finish here.** Use your selected CSV or JSON export; the wizard's output is a JSON file. Use HTTPS to protect credentials in transit.
+**All methods finish here.** Use your selected HAP CSV/JSON, the wizard's JSON output, or irestore's complete `keychain.json`. Use HTTPS to protect credentials in transit.
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
-2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the selected file’s contents, or choose **Enter controller credentials** for the masked private-key form.
+2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged (up to 2 MiB for irestore JSON, 128 KiB for other exports), or choose **Enter controller credentials** for the masked private-key form.
 3. Submit the native form. HA checks identities, key pairs, pins and permissions. Confirm fresh temperature/humidity readings; follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
 
 ### Clean up after successful setup

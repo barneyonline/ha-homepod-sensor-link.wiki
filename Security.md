@@ -8,8 +8,8 @@
 
 Controller administrator identities can authorise pairing changes. HomePod Sensor Link defaults recovery **on**, per device, and retains the verified administrator credential while that feature needs it.
 
-- Import selected HAP records through the local administrator page. Use HTTPS to encrypt credentials in transit. If HA is behind a proxy, configure it to preserve the real client address so local-access checks work correctly.
-- Raw exports and parsed credentials stay in the administrator-owned flow’s memory until consumed or cleared on flow removal. Standard HA forms accept pasted exports or manual credentials; the manual private-key field is masked.
+- Import selected HAP records or native irestore keychain JSON through the local administrator form. The irestore importer discards deleted records and unrelated categories/groups before retaining normalized HAP credentials; keep the source dump private. Use HTTPS to encrypt credentials in transit. If HA is behind a proxy, configure it to preserve the real client address so local-access checks work correctly.
+- Raw exports are processed transiently and are never retained in flow state, logs, diagnostics or storage. Only normalized HAP credentials stay in the administrator-owned flow’s memory until consumed or cleared on flow removal. Standard HA forms accept pasted exports or manual credentials; the manual private-key field is masked.
 - Credentials and recovery state are stored in `.storage/homepod_sensor_link/data.json`, with directory permissions 0700 and file permissions 0600. Writes are atomic. Identity, key or permission mismatches block pairing changes.
 - New devices receive User controller permissions. This is not an accessory-enforced “temperature-only” capability. Adopted native controllers retain their existing permissions. Administrator credentials are used for provisioning and recovery.
 - Recovery restores the missing saved HA pairing and preserves existing pairings. It requires confirmed authentication failures and verifies fresh sensor reports afterward. Repair limits and blocked states persist across restarts.
