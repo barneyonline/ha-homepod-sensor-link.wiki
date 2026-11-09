@@ -61,10 +61,6 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 
 [Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access).
 
-### 3. Check and import the CSV
-
-Continue to [check the exported fields](#check-the-exported-fields), then [import into Home Assistant](#import-into-home-assistant). You do not need to run the macOS extraction wizard.
-
 <a id="macos-guided-extraction-wizard"></a>
 <a id="option-3-use-the-macos-extraction-wizard"></a>
 <a id="option-2-use-the-macos-extraction-wizard"></a>
