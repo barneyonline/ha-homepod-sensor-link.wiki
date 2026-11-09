@@ -146,7 +146,7 @@ Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0)
 
 ### 1. Download irestore for Windows
 
-From the [v0.4.0 release](https://github.com/dnicolson/irestore/releases/tag/v0.4.0), download the archive matching your PC and `checksums.txt`:
+From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC and `checksums.txt`:
 
 | Windows computer | Archive |
 |---|---|
