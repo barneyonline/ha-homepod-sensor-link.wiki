@@ -46,7 +46,7 @@ Choose the method for your computer. Each option has its own complete section be
 4. Enable **Encrypt local backup**, retain its password, and select **Back Up Now**. An existing encrypted backup needs its existing password.
 5. After completion, open **Manage Backups** and check the timestamp and lock icon.
 
-This procedure needs a local encrypted backup, not an iCloud backup. [Apple backup steps](https://support.apple.com/en-us/108796), [encryption guidance](https://support.apple.com/en-ie/108353).
+This procedure needs a local encrypted backup, not an iCloud backup. [Apple backup steps](https://support.apple.com/en-us/108796).
 
 <a id="macos-export-from-the-ios-backup"></a>
 
