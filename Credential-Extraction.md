@@ -59,7 +59,7 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 5. Select only the matching **HomeKit Pairing Identity** and **Paired HomeKit Accessory** rows for your selected HomePods.
 6. Choose **Export → Export Selected** and save the CSV locally. Do not export unrelated passwords or whole sections.
 
-[Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access) · [Selection/export controls](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/Sources/Views/KeychainListView.swift).
+[Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access).
 
 ### 3. Check and import the CSV
 
