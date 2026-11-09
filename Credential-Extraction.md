@@ -170,8 +170,6 @@ Choose the individual device-backup folder containing **`Manifest.plist`**, **`M
 
 The raw dump can contain passwords and keys unrelated to HomeKit. Use a new local folder outside OneDrive, shared folders and repositories.
 
-The commands suppress standard output because stock irestore prints sensitive derived backup keys there. Keep the terminal private and do not record or share its output. If parsing fails, irestore can also create a sensitive **`failed.bin`** in the working folder.
-
 Create a new working folder. Use a new folder name for a retry; do not reuse an old dump:
 
 ```powershell
