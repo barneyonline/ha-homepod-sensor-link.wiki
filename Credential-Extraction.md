@@ -8,17 +8,39 @@
 
 Prepare controller credentials on your own device, then import the selected records into Home Assistant.
 
-## Choose your route
+<a id="choose-your-route"></a>
 
-| Starting point | Route |
-|---|---|
-| iPhone/iPad | Create an encrypted backup, then export selected records on a Mac running macOS 14+. |
-| Existing authorised macOS export | Check its fields below, then import into HA. |
-| Apple silicon Mac | Run the bundled wizard to extract keys and automatically create the selected HA import JSON. |
+## Choose an option
+
+**Already have an authorised export? Use Option 1. Need to extract credentials? Start with Option 2.** Option 3 is an advanced, experimental alternative that temporarily requires macOS security changes.
+
+| Option | Recommendation | What you need |
+|---|---|---|
+| [1. Use an existing export](#option-1-use-an-existing-export) | **Recommended if available.** No new extraction. | An authorised CSV or JSON export with the required fields. |
+| [2. Export from an encrypted iPhone/iPad backup](#option-2-export-from-an-encrypted-iphoneipad-backup) | **Recommended for new extraction.** Keeps macOS protections enabled. | An iPhone/iPad backup, its password, and a Mac running macOS 14+ with iPhone Backup Explorer. |
+| [3. Use the macOS extraction wizard](#option-3-use-the-macos-extraction-wizard) | **Advanced / experimental.** Temporarily disables SIP and AMFI. | An Apple silicon Mac, developer tools, Python 3.9+ and an Apple Development certificate. |
 
 You need a trusted administrator controller identity. A HomeKit QR/setup code cannot replace it; HA verifies administrator permission.
 
-## iOS: create an encrypted backup
+After completing your chosen option, continue to [check the exported fields](#check-the-exported-fields) and [import into Home Assistant](#import-into-home-assistant).
+
+## Option 1: use an existing export
+
+**Recommended when you already have an authorised CSV or JSON export.** You can skip both extraction procedures.
+
+1. Locate the export containing the controller identity and paired accessory records for your intended HomePods.
+2. [Check the exported fields](#check-the-exported-fields) and keep identifiers exactly as exported.
+3. [Import into Home Assistant](#import-into-home-assistant), then clean up the export after setup succeeds.
+
+## Option 2: export from an encrypted iPhone/iPad backup
+
+**Recommended for new extraction.** This route reads an encrypted iPhone/iPad backup and keeps normal macOS security protections enabled. It does not read the Mac's own keychain.
+
+**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer V1.4.4](https://github.com/dripster82/IphoneBackupExplorer/releases/tag/V1.4.4).
+
+<a id="ios-create-an-encrypted-backup"></a>
+
+### 1. Create an encrypted local backup
 
 1. Open **Home** on your iPhone/iPad and confirm access to the intended HomePods.
 2. Connect it to your Mac by cable. Unlock it and complete the normal **Trust** prompt if shown.
@@ -26,11 +48,11 @@ You need a trusted administrator controller identity. A HomeKit QR/setup code ca
 4. Enable **Encrypt local backup**, retain its password, and select **Back Up Now**. An existing encrypted backup needs its existing password.
 5. After completion, open **Manage Backups** and check the timestamp and lock icon.
 
-Continue on the Mac. This procedure needs a local encrypted backup, not an iCloud backup. [Apple backup steps](https://support.apple.com/en-us/108796), [encryption guidance](https://support.apple.com/en-ie/108353).
+This procedure needs a local encrypted backup, not an iCloud backup. [Apple backup steps](https://support.apple.com/en-us/108796), [encryption guidance](https://support.apple.com/en-ie/108353).
 
-## macOS: export from the iOS backup
+<a id="macos-export-from-the-ios-backup"></a>
 
-Use [iPhone Backup Explorer V1.4.4](https://github.com/dripster82/IphoneBackupExplorer/releases/tag/V1.4.4), requiring macOS 14+. It reads the backup, not the Mac's own keychain.
+### 2. Export the selected HomeKit records on the Mac
 
 1. Obtain the linked author release. Keep normal macOS security checks enabled; stop if opening it requires a bypass.
 2. Use **Open Backup Folder…** or **Choose Backups Folder…** to select the backup. Use the folder picker instead of broad Full Disk Access.
@@ -41,11 +63,21 @@ Use [iPhone Backup Explorer V1.4.4](https://github.com/dripster82/IphoneBackupEx
 
 [Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access) · [Selection/export controls](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/Sources/Views/KeychainListView.swift).
 
-## macOS: guided extraction wizard
+### 3. Check and import the CSV
+
+Continue to [check the exported fields](#check-the-exported-fields), then [import into Home Assistant](#import-into-home-assistant). You do not need to run the macOS extraction wizard.
+
+<a id="macos-guided-extraction-wizard"></a>
+
+## Option 3: use the macOS extraction wizard
+
+**Advanced, experimental alternative for direct extraction from an Apple silicon Mac.** Prefer [Option 1](#option-1-use-an-existing-export) if you already have credentials, or [Option 2](#option-2-export-from-an-encrypted-iphoneipad-backup) for new extraction with macOS protections enabled.
 
 Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**. The helper source and signing entitlements are included in this repository; it builds against Apple's frameworks without downloading KeychainKit, CodeSignKit or other packages.
 
-**Experimental:** compilation, synthetic key conversion/cleanup and the HA import format are tested. Real certificate signing, key extraction and HomePod access still require verification. This route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**, then restore them. The wizard prints the commands and checks the results; security changes and restarts remain manual.
+> **Security changes required:** this route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**, then restore them. The wizard prints the commands and checks the results; security changes and restarts remain manual.
+>
+> Compilation, synthetic key conversion/cleanup and the HA import format are tested. Real certificate signing, key extraction and HomePod access still require verification.
 
 ### Before starting
 
@@ -101,9 +133,7 @@ Signing certificates and the original HomeKit keychain records are retained.
 
 ### 5. Import and clean up
 
-From a **local HA administrator session**, open HomePod Sensor Link setup, select your devices and choose **Paste a CSV or JSON export**. Open the generated JSON locally and paste its contents into the native form. Use HTTPS to protect credentials in transit. HA verifies the controller identity, key pairs, accessory pins and administrator permission.
-
-After HomePod Sensor Link setup succeeds and fresh readings appear, **delete the JSON file or move it to secure encrypted storage**. Clear copied credentials from the clipboard and remove other unnecessary export copies. Never attach the private working folder, JSON, raw keys or unreviewed logs to an issue.
+The generated JSON is ready for the shared [Home Assistant import steps](#import-into-home-assistant) below. Use the file path shown on the wizard's final screen. After setup succeeds, follow the cleanup instructions there.
 
 ### Restoration and failures
 
@@ -119,7 +149,7 @@ Missing, malformed or conflicting records stop automatic conversion. No JSON is 
 
 ## Check the exported fields
 
-The bundled wizard creates import-ready JSON automatically. The field checks below apply to existing authorised exports and the iOS backup route. Raw helper text is not an HA import format.
+**Options 1 and 2:** check your existing export or selected backup records before importing. **Option 3:** the wizard creates import-ready JSON automatically, so continue to [import into Home Assistant](#import-into-home-assistant). Raw helper text is not an HA import format.
 
 CSV headers must include `Account`, `Password` and `App / Group`. Each row's group must be `com.apple.hap.pairing`.
 
@@ -134,9 +164,14 @@ For JSON/manual entry, provide `iOSPairingId`, `iOSDeviceLTSK` (private seed), `
 
 ## Import into Home Assistant
 
+**All options finish here.** Use your selected CSV or JSON export; the wizard's output is a JSON file. Use HTTPS to protect credentials in transit.
+
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
 2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the selected file’s contents, or choose **Enter controller credentials** for the masked private-key form.
 3. Submit the native form. HA checks identities, key pairs, pins and permissions. Confirm fresh temperature/humidity readings; follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
-4. After setup succeeds, delete the JSON/export file or move it to secure encrypted storage. Clear copied credentials from the clipboard and keep backups protected. Never share keys, exports, backups, identifiers or unreviewed logs.
+
+### Clean up after successful setup
+
+After setup succeeds and fresh readings appear, **delete the JSON/export file or move it to secure encrypted storage**. Clear copied credentials from the clipboard, remove unnecessary export copies and keep backups protected. Never share keys, exports, backups, identifiers, the wizard's private working folder or unreviewed logs.
 
 If blocked, report only application/OS versions, record counts and the integration's controlled error code.
