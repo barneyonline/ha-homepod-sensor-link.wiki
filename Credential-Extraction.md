@@ -27,7 +27,7 @@ After completing your chosen option, continue to [check the exported fields](#ch
 
 **Recommended for new extraction.** This route reads an encrypted iPhone/iPad backup and keeps normal macOS security protections enabled.
 
-**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer V1.4.4](https://github.com/dripster82/IphoneBackupExplorer/releases/tag/V1.4.4).
+**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [https://github.com/dripster82/IphoneBackupExplorer/releases](https://github.com/dripster82/IphoneBackupExplorer/releases).
 
 <a id="ios-create-an-encrypted-backup"></a>
 
