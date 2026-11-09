@@ -52,7 +52,7 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 
 ### 2. Export the selected HomeKit records on the Mac
 
-1. Obtain the linked author release. Keep normal macOS security checks enabled; stop if opening it requires a bypass.
+1. Download and install [iPhone Backup Explorer.](https://github.com/dripster82/IphoneBackupExplorer/releases)
 2. Use **Open Backup Folder…** or **Choose Backups Folder…** to select the backup. Use the folder picker instead of broad Full Disk Access.
 3. Select the encrypted backup and enter its password in the application, never in HA.
 4. Open **Passwords → Options → Show system items**. Search for `com.apple.hap.pairing` and expand **System Items** if needed.
