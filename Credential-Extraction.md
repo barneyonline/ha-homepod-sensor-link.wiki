@@ -19,8 +19,6 @@ Prepare controller credentials on your own device, then import the selected reco
 | [1. Export from an encrypted iPhone/iPad backup](#option-1-export-from-an-encrypted-iphoneipad-backup) | **Recommended.** Keeps macOS protections enabled. | An iPhone/iPad backup, its password, and a Mac running macOS 14+ with iPhone Backup Explorer. |
 | [2. Use the macOS extraction wizard](#option-2-use-the-macos-extraction-wizard) | **Advanced / experimental.** Temporarily disables SIP and AMFI. | An Apple silicon Mac, developer tools, Python 3.9+ and an Apple Development certificate. |
 
-You need a trusted administrator controller identity. A HomeKit QR/setup code cannot replace it; HA verifies administrator permission.
-
 After completing your chosen option, continue to [check the exported fields](#check-the-exported-fields) and [import into Home Assistant](#import-into-home-assistant).
 
 <a id="option-2-export-from-an-encrypted-iphoneipad-backup"></a>
