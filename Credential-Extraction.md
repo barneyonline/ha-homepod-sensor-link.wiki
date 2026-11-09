@@ -70,7 +70,7 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 
 **Advanced, experimental alternative for direct extraction from an Apple silicon Mac.**
 
-Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**. The helper source and signing entitlements are included in this repository; it builds against Apple's frameworks without downloading KeychainKit, CodeSignKit or other packages.
+Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**.
 
 > **Security changes required:** this route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**, then restore them. The wizard prints the commands and checks the results; security changes and restarts remain manual.
 >
