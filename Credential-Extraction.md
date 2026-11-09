@@ -46,7 +46,7 @@ Choose the method for your computer. Each option has its own complete section be
 4. Enable **Encrypt local backup**, retain its password, and select **Back Up Now**. An existing encrypted backup needs its existing password.
 5. After completion, open **Manage Backups** and check the timestamp and lock icon.
 
-This procedure needs a local encrypted backup, not an iCloud backup. [Apple backup steps](https://support.apple.com/en-us/108796).
+[Apple backup steps](https://support.apple.com/en-us/108796).
 
 <a id="macos-export-from-the-ios-backup"></a>
 
@@ -160,7 +160,7 @@ Extract the archive to a local folder. Windows 11 can extract it in File Explore
 4. Enable **Encrypt local backup**, retain the password, and choose **Back Up Now**. An existing encrypted backup requires its existing password.
 5. Check the completed backup's timestamp. Open **Manage Backups** and use **Show in Explorer** if available. Otherwise, check `%USERPROFILE%\Apple\MobileSync\Backup` for Apple Devices/Microsoft Store iTunes, or `%APPDATA%\Apple Computer\MobileSync\Backup` for traditional iTunes.
 
-Choose the individual device-backup folder containing **`Manifest.plist`**, **`Manifest.db`**, **`Info.plist`** and the numbered subfolders. Supply that folder to irestore, not its parent `Backup` folder. This procedure needs a local encrypted backup, not an iCloud backup.
+Choose the individual device-backup folder containing **`Manifest.plist`**, **`Manifest.db`**, **`Info.plist`** and the numbered subfolders. Supply that folder to irestore, not its parent `Backup` folder.
 
 [Apple's Windows backup instructions](https://support.apple.com/en-us/108967) · [Locate local backups](https://support.apple.com/en-us/108809).
 
