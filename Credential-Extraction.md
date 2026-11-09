@@ -77,7 +77,7 @@ Run the wizard on the Mac signed into the Apple Account that manages your HomePo
 ### Before starting
 
 - Use an **Apple silicon Mac** and a native Terminal session, without Rosetta or running the wizard with `sudo`.
-- Install **Xcode or its Command Line Tools**, plus **Python 3.9 or newer**.
+- Install **[Xcode](https://developer.apple.com/xcode/resources/) or its [Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools)**, plus **[Python 3.9 or newer](https://docs.python.org/3/using/mac.html#installation-steps)**.
 - Have a valid **Apple Development** signing certificate. To create one in Xcode, open **Settings → Accounts → Manage Certificates → + → Apple Development**. Keep normal certificate trust checks enabled.
 - Keep the export folder outside iCloud Drive, shared folders and Git repositories. Leave it in place on the same Mac until restoration is verified.
 
