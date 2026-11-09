@@ -32,7 +32,7 @@ Choose the method for your computer. Each option has its own complete section be
 
 ## Option 1: iPhone Backup Explorer (macOS)
 
-**Recommended for macOS.** Use the graphical application to export selected HomeKit records from an encrypted iPhone/iPad backup.
+**Recommended for macOS.**
 
 **You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [https://github.com/dripster82/IphoneBackupExplorer/releases](https://github.com/dripster82/IphoneBackupExplorer/releases).
 
