@@ -20,8 +20,6 @@ Existing HomeKit Device temperature/humidity sensors keep their entities and his
 
 <img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
 
-Device names and room labels in the screenshots are anonymised.
-
 Measurements can stay constant while fresh reads continue. Use the diagnostic's `last_completed` attribute to see when a check last finished, and its status to identify access failures. `last_checked` records when an attempt started; it can advance even if that attempt hangs. Owned measurements become unavailable when setup is incomplete, access is blocked or their sample is more than ten minutes old.
 
 ## Monitoring alerts
@@ -32,7 +30,7 @@ This monitoring also runs when automatic pairing recovery is disabled. It report
 
 ## Device names and areas
 
-Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**. The screenshot shows the device editor after setup.
+Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**.
 
 <img alt="Device editor for changing a HomePod name and assigning an area" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/10-device-name-area-light.png" width="580">
 
