@@ -148,7 +148,7 @@ Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0)
 
 From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC.
 
-Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose. Keep normal Windows security checks enabled; stop if the executable is blocked rather than disabling protections.
+Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
 
 <a id="2-create-and-locate-the-encrypted-backup"></a>
 
