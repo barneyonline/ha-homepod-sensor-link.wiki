@@ -123,10 +123,6 @@ It writes the selected records to a private `homepod-import-….json` file and l
 
 Signing certificates and the original HomeKit keychain records are retained.
 
-### 5. Import and clean up
-
-The generated JSON is ready for the shared [Home Assistant import steps](#import-into-home-assistant) below. Use the file path shown on the wizard's final screen. After setup succeeds, follow the cleanup instructions there.
-
 ### Restoration and failures
 
 To display the saved restoration instructions at any time after the original settings have been recorded, run from the same checkout:
