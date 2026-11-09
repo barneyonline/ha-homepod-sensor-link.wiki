@@ -59,8 +59,6 @@ After an interrupted setup or restart, open **Reconfigure → Manage existing de
 
 If multicast browsing misses devices, open **Reconfigure → Import pairing export to find missing devices**. Paste your authorised aiohomekit pairing dictionary into the native export form and continue. Current HAP advertisements supply the endpoints; the exported port is never used. Already active devices stay configured and are omitted from the add-device selection.
 
-After setup succeeds, delete the generated JSON/export file or move it to secure encrypted storage, and clear copied credentials from the clipboard. The macOS wizard removes its temporary key dump only after verifying the saved JSON; it retains signing certificates and original HomeKit records.
-
 ## Accepted credential formats
 
 Typed JSON:
