@@ -140,7 +140,7 @@ This prints the instructions; you perform the privileged commands and restarts y
 
 Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
 
-**You need:** an iPhone/iPad with access to the intended HomePods, its cable, Apple's **Apple Devices** app or **iTunes**, the encrypted backup password, and irestore **v0.4.0**. No Mac, paid tools or Python installation are required.
+**You need:** an iPhone/iPad with access to the intended HomePods, its cable, Apple's **Apple Devices** app or **iTunes**, the encrypted backup password, and irestore **v0.4.0**.
 
 <a id="1-download-the-matching-irestore-build"></a>
 
