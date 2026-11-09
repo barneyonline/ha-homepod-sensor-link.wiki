@@ -83,8 +83,6 @@ Run the wizard on the Mac signed into the Apple Account that manages your HomePo
 
 ### 1. Download and start
 
-Review the [wizard](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/scripts/macos_homekit_wizard.sh), [Swift helper](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/scripts/macos_homekit/HomeKitExport.swift) and [security guidance](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/SECURITY.md). The wizard runs from a repository checkout on your Mac; installing the HA integration does not install it on the Mac.
-
 In Terminal, from a local folder outside cloud-synchronised/shared storage:
 
 ```sh
