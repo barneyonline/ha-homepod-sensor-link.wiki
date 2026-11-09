@@ -72,7 +72,7 @@ This procedure needs a local encrypted backup, not an iCloud backup. [Apple back
 
 Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**.
 
-> **Security changes required:** this route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**, then restore them. The wizard prints the commands and checks the results; security changes and restarts remain manual.
+> **Security changes required:** this route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**. The wizard prints the commands and checks the results; security changes and restarts remain manual.
 >
 > Compilation, synthetic key conversion/cleanup and the HA import format are tested. Real certificate signing, key extraction and HomePod access still require verification.
 
