@@ -10,6 +10,8 @@
 
 Check that HA and the HomePods are reachable on the local network and that your network allows HAP/mDNS traffic between them. Existing enabled native HomeKit entries also appear during setup.
 
+HomePods already managed by this integration are hidden from the add-device list. Use **Manage existing devices** for those devices. If the list is empty, choose **Search again** or **Import pairing export**. A failed search has its own error screen. Searching again keeps the current import; importing a new export replaces it.
+
 ## Some HomePods appear only in AirPlay discovery
 
 AirPlay (`_airplay._tcp`) and the HomeKit sensor service (`_hap._tcp`) advertise separately. Seeing a speaker in AirPlay does not supply its HAP endpoint. If HAP multicast browsing is incomplete, use **Reconfigure → Import pairing export to find missing devices** with an authorised aiohomekit dictionary containing address hints. The integration sends bounded directed HAP DNS-SD queries through temporary unicast UDP reply sockets, reads current ports from fresh replies, and returns to device selection before pairing. Check local connectivity if those queries also fail; exported ports may be stale.
@@ -18,11 +20,19 @@ AirPlay (`_airplay._tcp`) and the HomeKit sensor service (`_hap._tcp`) advertise
 
 Use an HA administrator session on the local network. Credential forms are tied to the administrator who started the setup flow. Start a new flow if that administrator changes. Trusted proxies must preserve the real client address.
 
-Check the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) for the required controller and accessory fields. Use selected HAP rows or the documented JSON format, within the 128 KiB export limit. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
+Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Selected HAP CSV and the existing pairing JSON formats have a **128 KiB** limit. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
+
+Native irestore `keychain.json` import is implemented on `main` but is not included in the latest published release, **v0.2.0**, as of 9 November 2026. Builds containing that feature accept up to **2 MiB of UTF-8 irestore JSON**; older builds reject the raw dump. Check the [release notes](https://github.com/barneyonline/ha-homepod-sensor-link/releases) for the build you installed. The manifest version alone does not distinguish an unreleased development checkout from the v0.2.0 release.
 
 ## Setup is pending after restart
 
-Select **Reconfigure → Manage existing devices → Resume** to continue setup with the saved controller identity. **Cancel** keeps setup paused. Ready devices continue independently.
+Select **Reconfigure → Manage existing devices**, choose the HomePod, then choose **Resume setup** to continue with the saved controller identity. **Cancel setup** keeps it paused. Review the confirmation before submitting. Ready devices continue independently.
+
+## Monitoring has stalled
+
+From v0.2.0, the integration raises a Repairs issue and persistent notification when a monitored device has no completed check for fifteen minutes. Inspect the Sensor access diagnostic's `last_completed` attribute and status. A changing `last_checked` value only shows that an attempt started.
+
+Check connectivity and reload the integration if checks remain stalled. The alert clears when checks resume. A completed failed check also clears a stalled-check alert, so investigate the status separately if sensor access is still failing. See [monitoring alerts](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop).
 
 ## Recovery is waiting or blocked
 
@@ -39,7 +49,7 @@ Removing and re-adding the integration deletes saved credentials and recovery hi
 
 ## Readings are missing or unchanged
 
-An unchanged numeric value can still be a fresh reading. Inspect completed check timestamps and diagnostic status. For adopted sensors, check the native HomeKit Device entry’s status too.
+An unchanged numeric value can still be a fresh reading. Inspect `last_completed` and diagnostic status. Integration-owned measurements become unavailable when their latest sample is more than ten minutes old, setup is incomplete or access is blocked. For adopted sensors, check the native HomeKit Device entry’s status too.
 
 ## Reporting a problem
 

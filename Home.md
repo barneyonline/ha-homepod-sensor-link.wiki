@@ -17,7 +17,7 @@ Requires **Home Assistant 2026.11.0 or newer**. Install through the built-in Mar
 | Install, select devices and complete setup | [Getting started](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) |
 | Prepare controller credentials | [Credential extraction](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) |
 | Understand sensors, diagnostics and actions | [Using the integration](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration) |
-| Create alerts | [Automation examples](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples) |
+| Understand built-in monitoring alerts and create automations | [Automation examples](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples) |
 | Resolve pending setup or missing readings | [Troubleshooting](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support) |
 | Check compatibility and limitations | [Known limitations](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Known-Limitations) |
 | Understand credential lifetime and removal | [Security](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security) |

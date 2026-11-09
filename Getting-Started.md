@@ -55,7 +55,7 @@ Device names in the screenshots are anonymised.
 
 6. Check that temperature and humidity readings appear for each device. You can [change device names and assign areas](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#device-names-and-areas) from the integration’s device list. Devices still awaiting credentials or setup can be completed separately; see [troubleshooting](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support).
 
-After an interrupted setup or restart, open **Reconfigure → Manage existing devices → Resume** for the pending device. **Cancel** pauses its setup. Ready devices continue working independently.
+After an interrupted setup or restart, open **Reconfigure → Manage existing devices**, choose the HomePod, then select **Resume setup**. **Cancel setup** pauses its setup. Ready devices continue working independently.
 
 If multicast browsing misses devices, open **Reconfigure → Import pairing export to find missing devices**. Paste your authorised aiohomekit pairing dictionary into the native export form and continue. Current HAP advertisements supply the endpoints; the exported port is never used. Already active devices stay configured and are omitted from the add-device selection.
 
@@ -63,7 +63,7 @@ If multicast browsing misses devices, open **Reconfigure → Import pairing expo
 
 Automatic recovery is enabled by default and requires administrator credentials. The integration checks connections every five minutes and attempts repair after repeated authentication failures. Network or discovery problems do not trigger pairing repairs.
 
-Sensors created by the integration show as unavailable while setup is incomplete or readings are stale. An unchanged temperature can still be a fresh reading. The optional [heartbeat blueprint](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) helps monitor connection checks.
+Sensors created by the integration show as unavailable while setup is incomplete or readings are stale. An unchanged temperature can still be a fresh reading. [Built-in monitoring alerts](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) report when checks stop completing.
 
 Administrator credentials are kept while setup is incomplete or recovery is enabled. Once setup finishes with recovery disabled, they are removed. Enabling recovery later requires importing them again.
 
