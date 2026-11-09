@@ -34,7 +34,7 @@ Choose the method for your computer. Each option has its own complete section be
 
 **Recommended for macOS.**
 
-**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [https://github.com/dripster82/IphoneBackupExplorer/releases](https://github.com/dripster82/IphoneBackupExplorer/releases).
+**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer.](https://github.com/dripster82/IphoneBackupExplorer/releases)
 
 <a id="ios-create-an-encrypted-backup"></a>
 
