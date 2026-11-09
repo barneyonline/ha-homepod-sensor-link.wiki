@@ -197,7 +197,7 @@ These commands are for **v0.4.0**, which takes the backup folder as its first ar
 
 ## Import into Home Assistant
 
-**All methods finish here.** Use your selected HAP CSV/JSON, the wizard's JSON output, or irestore's complete `keychain.json`. Use HTTPS to protect credentials in transit.
+**All methods finish here.** Use your selected HAP CSV/JSON, the wizard's JSON output, or irestore's complete `keychain.json`.
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
 2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged (up to 2 MiB for irestore JSON, 128 KiB for other exports), or choose **Enter controller credentials** for the masked private-key form.
