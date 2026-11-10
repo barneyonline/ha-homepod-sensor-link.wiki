@@ -16,7 +16,7 @@ One integration entry manages one or more HomePods. Add or manage devices throug
 | Humidity | Fresh authenticated relative humidity percentage for a newly provisioned device |
 | Sensor access diagnostic | Current check/recovery state and completed-check timestamps |
 
-Existing HomeKit Device temperature/humidity sensors keep their entities and history. Adoption adds monitoring. Newly provisioned sensors belong to HomePod Sensor Link.
+All temperature/humidity sensors use integration-owned regular User controllers. Native HomeKit entries, pairings and history remain untouched.
 
 <img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
 
@@ -38,7 +38,7 @@ Open **Settings → Devices & services → HomePod Sensor Link** and select the 
 
 | Action | Behaviour |
 |---|---|
-| `homepod_sensor_link.check_now` | Run a check, including enabled recovery and pending setup or reloads |
+| `homepod_sensor_link.check_now` | Run a check, including enabled recovery and pending setup or owned sensor publication |
 | `homepod_sensor_link.check_recovery_access` | Perform a read-only administrator audit for recovery-enabled devices |
 
 Both actions require a Home Assistant administrator and an active integration. Normal background checks run every five minutes. Manual checks use the same recovery limits.
@@ -53,7 +53,9 @@ When adding devices, review the selection and recovery policy, then complete cre
 
 <img alt="Confirmation after adding devices to an existing integration" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png" width="580">
 
-Recovery is on by default per selected device and requires verified administrator credentials. Monitoring-only setup discards the imported administrator secret after setup completes. Enabling recovery again requires re-importing it.
+Recovery is on by default for newly added devices and requires verified administrator credentials. Monitoring-only setup discards the imported administrator secret after setup completes. Enabling recovery again requires re-importing it.
+
+Previously adopted devices need a separate connection through **Reconfigure → Create separate connections for previously adopted devices**, using independently obtained administrator credentials and accessory identity. This creates new sensor entities with recovery off; update dashboards or automations if needed. Existing dedicated connections retain their entities, history and settings. Native HomeKit entries and history remain untouched.
 
 **Resume setup** continues pending setup using the saved controller identity. **Cancel setup** pauses setup for that device. Ready devices continue working independently.
 

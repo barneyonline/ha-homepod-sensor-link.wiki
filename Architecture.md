@@ -18,14 +18,14 @@ The `homepod_sensor_link` integration uses one config entry to manage per-device
 | `vault.py`, `secure_storage.py` | Owner-checked private journal, atomic drained writes, cancellation checkpoints and automatic purge |
 | `provisioning.py` | Read-only identity matching and persisted-before-write dedicated User commissioning |
 | `backend.py` | Fresh HAP sessions, pinned identity/private-key checks, add-only preservation, cleanup classification |
-| `engine.py`, `audit.py` | Per-device recovery policy, grace, rolling limits, persisted reloads and administrator audits |
+| `engine.py`, `audit.py` | Per-device recovery policy, grace, rolling limits, persisted owned sensor publication and administrator audits |
 | `__init__.py` | Setup, globally registered actions, unload and explicit removal |
 | `coordinator.py`, `entity.py`, `models.py` | Typed runtime, shared entity, startup probes, dynamic selected-device publication and private/state lifecycle |
 | `repairs.py` | Entry-linked issues through HA’s public Repairs API |
-| `sensor.py` | Integration-owned measurements for new devices; separate diagnostic devices for all records |
+| `sensor.py` | Integration-owned measurements and per-device diagnostics |
 | `watchdog.py` | Independent stalled-check timer, Repairs issue and persistent notification |
 
-Adopted sensors retain their native `homekit_controller` entries, entities and history. New devices use this integration’s sensor platform.
+All active devices use this integration’s sensor platform and dedicated regular User controllers. Native HomeKit entries and storage are not read.
 
 ## Input boundary
 
@@ -43,11 +43,11 @@ Each new device gets one generated User controller identity, saved before any pa
 
 Before adding, authenticated administrator access and the complete pairing table are checked. Only the absent pinned HA row is added, with User permissions for new devices. Every existing row must remain unchanged. The original rows and expected HA row are checkpointed in the private journal before the write. A lost reply retains that checkpoint across restart; subsequent fresh sensor authentication must also verify the preserved table before clearing it or reporting success. A present row that rejects the saved key or has changed permission blocks further writes. An ambiguous response remains journalled; it does not cause blind re-addition. Provisioning attempt timestamps feed the same rolling per-device limits used by recovery.
 
-Successful and pending devices coexist in one entry. New measurement values are published only after fresh characteristic reads, directly to that device’s measurement listeners; setup completes only after both actual HA sensor entities report those samples. The final coordinator update publishes health and inventory once per poll. This publication checkpoint controls deletion of administrator credentials for completed monitoring-only devices. Recovery-on devices retain their verified administrator identity. Existing native adoption additionally verifies loaded state and recent finite temperature/humidity reports.
+Successful and pending devices coexist in one entry. New measurement values are published only after fresh characteristic reads, directly to that device’s measurement listeners; setup completes only after both actual HA sensor entities report those samples. The final coordinator update publishes health and inventory once per poll. This publication checkpoint controls deletion of administrator credentials for completed monitoring-only devices. Recovery-on devices retain their verified administrator identity.
 
 ## Recovery and lifecycle
 
-An integration-owned coordinator listener keeps checks active even when all entity listeners are disabled. Independent device probes run concurrently. The five-minute engine requires three confirmed authentication failures spanning ten minutes, with a ten-minute startup grace, one repair attempt per hour and three per rolling day. Pending reload/publication work is persisted and retries at most three times per rolling hour. An accepted pairing is not re-added because entity publication failed. Network/discovery and cleanup-only errors cannot authorise repair. Restart preserves failure evidence, counters and blocked states, and begins a fresh ten-minute startup grace; removal clears history.
+An integration-owned coordinator listener keeps checks active even when all entity listeners are disabled. Independent device probes run concurrently. The five-minute engine requires three confirmed authentication failures spanning ten minutes, with a ten-minute startup grace, one repair attempt per hour and three per rolling day. Pending owned sensor publication work is persisted and retries at most three times per rolling hour. An accepted pairing is not re-added because entity publication failed. Network/discovery and cleanup-only errors cannot authorise repair. Restart preserves failure evidence, counters and blocked states, and begins a fresh ten-minute startup grace; removal clears history.
 
 From v0.2.0, `HeartbeatWatchdog` supervises completed checks using a separate five-minute timer and monotonic timestamps, independent of the coordinator's update lock. Each eligible device gets fifteen minutes after monitoring starts or resumes. A missing completion then raises one Repairs issue and a persistent notification; completed checks, including failed checks, refresh the heartbeat. Paused, blocked and needs-credentials devices are excluded, and monitoring is suspended during HA startup/shutdown or a competing recovery engine. Alerts clear when eligible devices recover or monitoring stops. This timer makes no pairing changes. Diagnostics expose `last_completed` separately from the attempt-start timestamp `last_checked`.
 

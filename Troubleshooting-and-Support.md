@@ -8,7 +8,7 @@
 
 ## Discovery shows no devices
 
-Check that HA and the HomePods are reachable on the local network and that your network allows HAP/mDNS traffic between them. Existing enabled native HomeKit entries also appear during setup.
+Check that HA and the HomePods are reachable on the local network and that your network allows HAP/mDNS traffic between them. Only public HAP discovery results and this integration’s retained setup records appear; native HomeKit entries are never inspected.
 
 HomePods already managed by this integration are hidden from the add-device list. Use **Manage existing devices** for those devices. If the list is empty, choose **Search again** or **Import pairing export**. A failed search has its own error screen. Searching again keeps the current import; importing a new export replaces it.
 
@@ -41,7 +41,7 @@ Check connectivity and reload the integration if checks remain stalled. The aler
 | Network/discovery failure | Restore connectivity; these failures never authorise a pairing change |
 | Startup grace or insufficient confirmed failures | Allow the normal five-minute checks to collect evidence |
 | Hourly/daily attempt limit | Wait for the rolling window; repeated manual checks do not bypass it |
-| Accepted pairing, publication/reload pending | Check measurement availability; persisted reload retries are bounded |
+| Accepted pairing, sensor publication pending | Check measurement availability; persisted publication retries are bounded |
 | Identity/key/permission mismatch | Investigate the exact device and imported identity; Resume cannot replace the pin |
 | Competing recovery engine | Remove/disable the conflicting helper using its own supported process before using this one |
 
@@ -49,10 +49,10 @@ Removing and re-adding the integration deletes saved credentials and recovery hi
 
 ## Readings are missing or unchanged
 
-An unchanged numeric value can still be a fresh reading. Inspect `last_completed` and diagnostic status. Integration-owned measurements become unavailable when their latest sample is more than ten minutes old, setup is incomplete or access is blocked. For adopted sensors, check the native HomeKit Device entry’s status too.
+An unchanged numeric value can still be a fresh reading. Inspect `last_completed` and diagnostic status. Integration-owned measurements become unavailable when their latest sample is more than ten minutes old, setup is incomplete or access is blocked.
 
 ## Reporting a problem
 
-Record the integration version, HA version, HomePod model/software, whether sensors are native or integration-owned, recovery policy, controlled status/error category and steps to reproduce. Curated integration diagnostics use anonymous device ordinals, but review any attachment yourself before sharing.
+Record the integration version, HA version, HomePod model/software, whether a device needs a separate connection or is already configured, recovery policy, controlled status/error category and steps to reproduce. Curated integration diagnostics use anonymous device ordinals, but review any attachment yourself before sharing.
 
 Never attach keys, import files, backups, complete HA storage, addresses, controller/device IDs, household names, raw exceptions or unreviewed logs. For security concerns, follow the [security reporting guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security).

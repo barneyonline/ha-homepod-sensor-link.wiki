@@ -10,7 +10,7 @@
 
 You need a HomePod mini or HomePod (2nd generation) running software 16.3 or newer, with Home Assistant able to reach it on your local network.
 
-Have your controller credentials ready before starting. Follow the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare the fields or selected export needed during setup.
+Have independently obtained administrator credentials and each accessory’s identifier and public key ready before starting. Follow the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare the fields or selected export needed during setup.
 
 ## Installation
 
@@ -28,7 +28,7 @@ Have your controller credentials ready before starting. Follow the [credential e
 
 Device names in the screenshots are anonymised.
 
-1. Open **Settings → Devices & services → Add integration → HomePod Sensor Link**. The integration discovers available HomePods and existing native HomeKit entries.
+1. Open **Settings → Devices & services → Add integration → HomePod Sensor Link**. The integration discovers public HomePod sensor services on the local network.
 2. Select one or more HomePods.
 
    <img alt="Select the HomePods to add" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/04-select-homepods-light.png" width="580">
@@ -49,7 +49,7 @@ Device names in the screenshots are anonymised.
 
    <img alt="Manual controller credential form with a password field for the private key" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/08-manual-credentials-light.png" width="580">
 
-5. If the JSON includes address hints, setup discovers again and returns to **Select HomePods**. Review the new candidates and recovery choices before continuing. Then wait for each device’s setup result. New devices receive a dedicated sensor connection while existing native sensor entries keep their entities and history.
+5. If the JSON includes address hints, setup discovers again and returns to **Select HomePods**. Review the new candidates and recovery choices before continuing. Then wait for each device’s setup result. Each selected HomePod receives a dedicated integration-owned regular User controller; native entries and history remain untouched.
 
    <img alt="Credential verification in progress while matching selected HomePods" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/09-verification-light.png" width="580">
 

@@ -6,7 +6,7 @@
 
 # HomePod Sensor Link documentation
 
-Discover HomePod temperature and humidity sensors, adopt existing native sensors, and manage dedicated sensor access with optional pairing recovery.
+Read HomePod temperature and humidity through dedicated integration-owned controllers, with optional pairing recovery.
 
 Requires **Home Assistant 2026.11.0 or newer**. Install through the built-in Marketplace.
 
