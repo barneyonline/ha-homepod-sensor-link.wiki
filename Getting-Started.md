@@ -18,11 +18,10 @@ Have independently obtained administrator credentials and each accessory’s ide
 
 [![Open HomePod Sensor Link in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=barneyonline&repository=ha-homepod-sensor-link&category=integration)
 
-1. Select the button above. Alternatively, open **Settings → Marketplace → Add from link**, enter `https://github.com/barneyonline/ha-homepod-sensor-link`, then select **Add**.
-2. Connect GitHub if prompted. If Marketplace asks for the repository type, choose **Integration** and select **Add** again.
-3. Open **HomePod Sensor Link**, select **Install**, review the offered version and confirm.
-4. Follow any restart prompt. Continue the integration setup prompt, or open **Settings → Devices & services → Add integration → HomePod Sensor Link**.
-5. Follow **Guided flow** below to select devices and import credentials.
+1. Select the button above, or open **Settings → Marketplace** and search the catalog for **HomePod Sensor Link**.
+2. Open **HomePod Sensor Link**, select **Install**, review the offered version and confirm.
+3. Restart Home Assistant if prompted. Continue the integration setup, or open **Settings → Devices & services → Add integration → HomePod Sensor Link**.
+4. Follow **Guided flow** below to select devices and import credentials.
 
 ## Guided flow
 
