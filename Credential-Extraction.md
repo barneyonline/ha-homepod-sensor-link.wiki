@@ -23,8 +23,8 @@ Choose the method for your computer. Each option has its own complete section be
 | Option | Platform | Method |
 |---|---|---|
 | 1 | macOS | [iPhone Backup Explorer](#option-1-iphone-backup-explorer-macos) |
-| 2 | macOS | [Direct extraction wizard](#option-2-direct-extraction-wizard-macos) |
-| 3 | Windows | [irestore](#option-3-irestore-windows) |
+| 2 | Windows | [irestore](#option-2-irestore-windows) |
+| 3 | macOS | [Direct extraction wizard](#option-3-direct-extraction-wizard-macos) |
 
 <a id="macos"></a>
 <a id="macos-iphone-backup-explorer"></a>
@@ -35,7 +35,13 @@ Choose the method for your computer. Each option has its own complete section be
 > [!NOTE]
 > **Recommended for macOS.**
 
-**You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer.](https://github.com/dripster82/IphoneBackupExplorer/releases)
+### Before starting on macOS
+
+- [ ] An iPhone or iPad with access to the intended HomePods
+- [ ] A cable to connect it to your Mac
+- [ ] A Mac running **macOS 14+**
+- [ ] The password, if you’re using an existing encrypted local backup
+- [ ] [iPhone Backup Explorer](https://github.com/dripster82/IphoneBackupExplorer/releases)
 
 <a id="ios-create-an-encrypted-backup"></a>
 
@@ -62,12 +68,83 @@ Choose the method for your computer. Each option has its own complete section be
 
 [Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access).
 
+Once you’ve saved the CSV, [continue to Home Assistant import](#import-into-home-assistant).
+
+<a id="windows"></a>
+<a id="irestore-on-windows"></a>
+<a id="option-3-irestore-windows"></a>
+
+## Option 2: irestore (Windows)
+
+> [!NOTE]
+> **Recommended for Windows.** This method is experimental.
+
+Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
+
+### Before starting on Windows
+
+- [ ] An iPhone or iPad with access to the intended HomePods
+- [ ] A cable to connect it to your PC
+- [ ] Apple’s **Apple Devices** app or **iTunes**
+- [ ] The password, if you’re using an existing encrypted local backup
+- [ ] irestore **v0.4.0**
+
+<a id="1-download-the-matching-irestore-build"></a>
+
+### 1. Download irestore for Windows
+
+From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC.
+
+Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
+
+<a id="2-create-and-locate-the-encrypted-backup"></a>
+
+### 2. Create and locate the backup on your PC
+
+1. Open Apple's **Apple Devices** app, or **iTunes** if that is what you use for backups.
+2. Open **Home** on your iPhone/iPad and confirm access to the intended HomePods. Connect and unlock it, then complete the normal **Trust** prompt if shown.
+3. Select the device, then **General** in Apple Devices or **Summary** in iTunes. Choose to back up all device data to this computer.
+4. Enable **Encrypt local backup**, retain the password, and choose **Back Up Now**. An existing encrypted backup requires its existing password.
+5. Check the completed backup's timestamp. Open **Manage Backups** and use **Show in Explorer** if available. Otherwise, check `%USERPROFILE%\Apple\MobileSync\Backup` for Apple Devices/Microsoft Store iTunes, or `%APPDATA%\Apple Computer\MobileSync\Backup` for traditional iTunes.
+
+Choose the individual device-backup folder containing **`Manifest.plist`**, **`Manifest.db`**, **`Info.plist`** and the numbered subfolders. Supply that folder to irestore, not its parent `Backup` folder.
+
+[Apple's Windows backup instructions](https://support.apple.com/en-us/108967) · [Locate local backups](https://support.apple.com/en-us/108809).
+
+<a id="3-export-into-a-private-working-folder"></a>
+
+### 3. Export in Windows PowerShell
+
+The raw dump can contain passwords and keys unrelated to HomeKit. Use a new local folder outside OneDrive, shared folders and repositories.
+
+Create a new working folder. Use a new folder name for a retry; do not reuse an old dump:
+
+```powershell
+$work = Join-Path $env:LOCALAPPDATA "HomePodSensorLink-irestore"
+New-Item -ItemType Directory -Path $work -ErrorAction Stop
+Set-Location -LiteralPath $work
+```
+
+Check the folder's access permissions. Replace both example paths with the extracted executable and the individual backup folder:
+
+```powershell
+& "C:\path\to\irestore.exe" "C:\path\to\device-backup-folder" dumpkeys "$work\keychain.json" > $null
+if ($LASTEXITCODE -ne 0) { throw "Extraction failed. Keep the working folder private; do not import its output." }
+```
+
+Enter the **backup encryption password** at the hidden prompt. Wait for completion. If extraction reports an error, stops unexpectedly or does not create a non-empty `keychain.json`, stop here. Keep failures private; do not upload the dump or `failed.bin`.
+
+These commands are for **v0.4.0**, which takes the backup folder as its first argument. Do not substitute a device name or add a `-path` option. [Reviewed command implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768).
+
+Once you’ve saved `keychain.json`, [continue to Home Assistant import](#import-into-home-assistant).
+
 <a id="macos-guided-extraction-wizard"></a>
 <a id="option-3-use-the-macos-extraction-wizard"></a>
 <a id="option-2-use-the-macos-extraction-wizard"></a>
 <a id="direct-extraction-wizard-advanced"></a>
+<a id="option-2-direct-extraction-wizard-macos"></a>
 
-## Option 2: direct extraction wizard (macOS)
+## Option 3: direct extraction wizard (macOS)
 
 **Advanced, experimental alternative for direct extraction from an Apple silicon Mac.**
 
@@ -77,10 +154,10 @@ Run the wizard on the Mac signed into the Apple Account that manages your HomePo
 
 ### Before starting
 
-- Use an **Apple silicon Mac** and a native Terminal session, without Rosetta or running the wizard with `sudo`.
-- Install **[Xcode](https://developer.apple.com/xcode/resources/) or its [Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools)**, plus **[Python 3.9 or newer](https://docs.python.org/3/using/mac.html#installation-steps)**.
-- Have a valid **Apple Development** signing certificate. To create one in Xcode, open **Settings → Accounts → Manage Certificates → + → Apple Development**. Keep normal certificate trust checks enabled.
-- Keep the export folder outside iCloud Drive, shared folders and Git repositories. Leave it in place on the same Mac until restoration is verified.
+- [ ] Use an **Apple silicon Mac** and a native Terminal session, without Rosetta or running the wizard with `sudo`.
+- [ ] Install **[Xcode](https://developer.apple.com/xcode/resources/) or its [Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools)**, plus **[Python 3.9 or newer](https://docs.python.org/3/using/mac.html#installation-steps)**.
+- [ ] Have a valid **Apple Development** signing certificate. To create one in Xcode, open **Settings → Accounts → Manage Certificates → + → Apple Development**. Keep normal certificate trust checks enabled.
+- [ ] Keep the export folder outside iCloud Drive, shared folders and Git repositories. Leave it in place on the same Mac until restoration is verified.
 
 ### 1. Download and start
 
@@ -134,64 +211,7 @@ bash scripts/macos_homekit_wizard.sh --restore
 
 This prints the instructions; you perform the privileged commands and restarts yourself. Restore protections even if extraction fails. Do not delete the private working folder before restoration is verified, or overwrite unrelated boot arguments.
 
-<a id="windows"></a>
-<a id="irestore-on-windows"></a>
-
-## Option 3: irestore (Windows)
-
-> [!NOTE]
-> **Recommended for Windows.** This method is experimental.
-
-Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
-
-**You need:** an iPhone/iPad with access to the intended HomePods, its cable, Apple's **Apple Devices** app or **iTunes**, the encrypted backup password, and irestore **v0.4.0**.
-
-<a id="1-download-the-matching-irestore-build"></a>
-
-### 1. Download irestore for Windows
-
-From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC.
-
-Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
-
-<a id="2-create-and-locate-the-encrypted-backup"></a>
-
-### 2. Create and locate the backup on your PC
-
-1. Open Apple's **Apple Devices** app, or **iTunes** if that is what you use for backups.
-2. Open **Home** on your iPhone/iPad and confirm access to the intended HomePods. Connect and unlock it, then complete the normal **Trust** prompt if shown.
-3. Select the device, then **General** in Apple Devices or **Summary** in iTunes. Choose to back up all device data to this computer.
-4. Enable **Encrypt local backup**, retain the password, and choose **Back Up Now**. An existing encrypted backup requires its existing password.
-5. Check the completed backup's timestamp. Open **Manage Backups** and use **Show in Explorer** if available. Otherwise, check `%USERPROFILE%\Apple\MobileSync\Backup` for Apple Devices/Microsoft Store iTunes, or `%APPDATA%\Apple Computer\MobileSync\Backup` for traditional iTunes.
-
-Choose the individual device-backup folder containing **`Manifest.plist`**, **`Manifest.db`**, **`Info.plist`** and the numbered subfolders. Supply that folder to irestore, not its parent `Backup` folder.
-
-[Apple's Windows backup instructions](https://support.apple.com/en-us/108967) · [Locate local backups](https://support.apple.com/en-us/108809).
-
-<a id="3-export-into-a-private-working-folder"></a>
-
-### 3. Export in Windows PowerShell
-
-The raw dump can contain passwords and keys unrelated to HomeKit. Use a new local folder outside OneDrive, shared folders and repositories.
-
-Create a new working folder. Use a new folder name for a retry; do not reuse an old dump:
-
-```powershell
-$work = Join-Path $env:LOCALAPPDATA "HomePodSensorLink-irestore"
-New-Item -ItemType Directory -Path $work -ErrorAction Stop
-Set-Location -LiteralPath $work
-```
-
-Check the folder's access permissions. Replace both example paths with the extracted executable and the individual backup folder:
-
-```powershell
-& "C:\path\to\irestore.exe" "C:\path\to\device-backup-folder" dumpkeys "$work\keychain.json" > $null
-if ($LASTEXITCODE -ne 0) { throw "Extraction failed. Keep the working folder private; do not import its output." }
-```
-
-Enter the **backup encryption password** at the hidden prompt. Wait for completion. If extraction reports an error, stops unexpectedly or does not create a non-empty `keychain.json`, stop here. Keep failures private; do not upload the dump or `failed.bin`.
-
-These commands are for **v0.4.0**, which takes the backup folder as its first argument. Do not substitute a device name or add a `-path` option. [Reviewed command implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768).
+Once the wizard has verified restoration and created the JSON file, [continue to Home Assistant import](#import-into-home-assistant).
 
 <a id="windows-irestore-export-format"></a>
 <a id="macos-irestore-export-format"></a>
