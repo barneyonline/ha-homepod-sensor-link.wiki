@@ -20,11 +20,11 @@ Prepare controller credentials on your own device, then import selected HAP reco
 
 Choose the method for your computer. Each option has its own complete section below. All tools listed here are free.
 
-| Option | Platform | Method | Recommendation |
-|---|---|---|---|
-| 1 | macOS | [iPhone Backup Explorer](#option-1-iphone-backup-explorer-macos) | **Recommended.** Graphical export from an encrypted iPhone/iPad backup. |
-| 2 | macOS | [Direct extraction wizard](#option-2-direct-extraction-wizard-macos) | **Advanced / experimental.** Temporarily requires SIP/AMFI changes. |
-| 3 | Windows | [irestore](#option-3-irestore-windows) | **Experimental.** Command-line export from an encrypted iPhone/iPad backup. |
+| Option | Platform | Method |
+|---|---|---|
+| 1 | macOS | [iPhone Backup Explorer](#option-1-iphone-backup-explorer-macos) |
+| 2 | macOS | [Direct extraction wizard](#option-2-direct-extraction-wizard-macos) |
+| 3 | Windows | [irestore](#option-3-irestore-windows) |
 
 <a id="macos"></a>
 <a id="macos-iphone-backup-explorer"></a>
@@ -32,7 +32,8 @@ Choose the method for your computer. Each option has its own complete section be
 
 ## Option 1: iPhone Backup Explorer (macOS)
 
-**Recommended for macOS.**
+> [!NOTE]
+> **Recommended for macOS.**
 
 **You need:** an iPhone/iPad with access to the intended HomePods, its cable, a Mac running **macOS 14+**, the encrypted backup password, and [iPhone Backup Explorer.](https://github.com/dripster82/IphoneBackupExplorer/releases)
 
@@ -137,6 +138,9 @@ This prints the instructions; you perform the privileged commands and restarts y
 <a id="irestore-on-windows"></a>
 
 ## Option 3: irestore (Windows)
+
+> [!NOTE]
+> **Recommended for Windows.** This method is experimental.
 
 Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
 
