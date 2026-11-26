@@ -14,7 +14,6 @@ Prepare controller credentials on your own device, then import selected HAP reco
 <a id="option-1-export-from-an-encrypted-iphoneipad-backup"></a>
 <a id="option-2-export-from-an-encrypted-iphoneipad-backup"></a>
 <a id="macos-and-windows-irestore"></a>
-<a id="irestore-on-macos"></a>
 
 ## Choose an option
 
@@ -22,53 +21,79 @@ Choose the method for your computer. Each option has its own complete section be
 
 | Option | Platform | Method |
 |---|---|---|
-| 1 | macOS | [iPhone Backup Explorer](#option-1-iphone-backup-explorer-macos) |
+| 1 | macOS | [irestore](#option-1-irestore-macos) |
 | 2 | Windows | [irestore](#option-2-irestore-windows) |
 | 3 | macOS | [Direct extraction wizard](#option-3-direct-extraction-wizard-macos) |
 
 <a id="macos"></a>
+<a id="irestore-on-macos"></a>
 <a id="macos-iphone-backup-explorer"></a>
 <a id="iphone-backup-explorer-recommended"></a>
+<a id="option-1-iphone-backup-explorer-macos"></a>
 
-## Option 1: iPhone Backup Explorer (macOS)
+## Option 1: irestore (macOS)
 
 > [!NOTE]
-> **Recommended for macOS.**
+> **Recommended starting point for macOS.** This method is experimental and uses an encrypted local iPhone or iPad backup.
+
+iPhone Backup Explorer v1.4.4 can export binary HomeKit keys as text such as `64 bytes (binary)` or `32 bytes (binary)` in the CSV's `Password` column. Those rows contain only byte counts. If you already made an encrypted local backup, use that backup with irestore to generate a fresh export. [Issue #30](https://github.com/barneyonline/ha-homepod-sensor-link/issues/30)
 
 ### Before starting on macOS
 
 - [ ] An iPhone or iPad with access to the intended HomePods
 - [ ] A cable to connect it to your Mac
-- [ ] A Mac running **macOS 14+**
-- [ ] The password, if you’re using an existing encrypted local backup
-- [ ] [iPhone Backup Explorer](https://github.com/dripster82/IphoneBackupExplorer/releases)
+- [ ] The encryption password for the local backup
+- [ ] [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0)
+
+### 1. Download irestore for macOS
+
+Download `checksums.txt` and the archive for your Mac from the [v0.4.0 release](https://github.com/dnicolson/irestore/releases/tag/v0.4.0).
+
+| Mac | Archive |
+|---|---|
+| Apple silicon | `irestore_0.4.0_darwin_arm64.tar.gz` |
+| Intel | `irestore_0.4.0_darwin_amd64.tar.gz` |
+
+Run `shasum -a 256 "/path/to/archive.tar.gz"` in Terminal and compare the result with the matching entry in `checksums.txt`. If they match, extract the archive to a local folder. Keep normal macOS security checks enabled.
 
 <a id="ios-create-an-encrypted-backup"></a>
+<a id="1-create-an-encrypted-local-backup"></a>
 
-### 1. Create an encrypted local backup
+### 2. Create and locate the backup on your Mac
 
-1. Open **Home** on your iPhone/iPad and confirm access to the intended HomePods.
-2. Connect it to your Mac by cable. Unlock it and complete the normal **Trust** prompt if shown.
+If you already have an encrypted local backup of this iPhone or iPad, locate it with **Manage Backups** or Finder's **Go to Folder** at `~/Library/Application Support/MobileSync/Backup/`. To create a backup, follow these steps.
+
+1. Open **Home** on your iPhone or iPad and confirm access to the intended HomePods.
+2. Connect it to your Mac by cable. Unlock it and complete the **Trust** prompt if shown.
 3. In **Finder**, select the device → **General**. Choose to back up all device data to this Mac.
 4. Enable **Encrypt local backup**, retain its password, and select **Back Up Now**. An existing encrypted backup needs its existing password.
-5. After completion, open **Manage Backups** and check the timestamp and lock icon.
+5. Open **Manage Backups**, check the timestamp and lock icon, then right-click the backup and choose **Show in Finder**.
 
-[Apple backup steps](https://support.apple.com/en-us/108796).
+Use the individual backup folder containing `Manifest.plist`, `Manifest.db`, `Info.plist` and the numbered subfolders. If Terminal cannot read the backup folder, use Finder to copy it to a private local folder outside iCloud Drive and use the copy. [Apple's Mac backup instructions](https://support.apple.com/en-us/108796) · [Locate local backups](https://support.apple.com/en-us/108809)
 
 <a id="macos-export-from-the-ios-backup"></a>
+<a id="2-export-the-selected-homekit-records-on-the-mac"></a>
 
-### 2. Export the selected HomeKit records on the Mac
+### 3. Export in macOS Terminal
 
-1. Download and install [iPhone Backup Explorer.](https://github.com/dripster82/IphoneBackupExplorer/releases)
-2. Use **Open Backup Folder…** or **Choose Backups Folder…** to select the backup. Use the folder picker instead of broad Full Disk Access.
-3. Select the encrypted backup and enter its password in the application, never in HA.
-4. Open **Passwords → Options → Show system items**. Search for `com.apple.hap.pairing` and expand **System Items** if needed.
-5. Select only the matching **HomeKit Pairing Identity** and **Paired HomeKit Accessory** rows for your selected HomePods.
-6. Choose **Export → Export Selected** and save the CSV locally. Do not export unrelated passwords or whole sections.
+The export can contain passwords and keys unrelated to HomeKit. Run these commands from Terminal. Replace the two example paths with the extracted executable and the individual backup folder, keeping the quotes.
 
-[Folder-picker instructions](https://github.com/dripster82/IphoneBackupExplorer/blob/V1.4.4/README.md#full-disk-access).
+```sh
+(
+  umask 077
+  work=$(mktemp -d "$HOME/HomePodSensorLink-irestore.XXXXXX") || exit 1
+  cd "$work" || exit 1
+  if "/absolute/path/to/irestore" "/absolute/path/to/device-backup-folder" dumpkeys keychain.json > /dev/null &&
+     [ -s keychain.json ]; then
+    printf 'Export saved to %s/keychain.json\n' "$work"
+  else
+    printf 'Extraction failed. Keep %s private.\n' "$work" >&2
+    exit 1
+  fi
+)
+```
 
-Once you’ve saved the CSV, [continue to Home Assistant import](#import-into-home-assistant).
+Enter the **backup encryption password** at the hidden prompt. If the command prints the saved file's path, [continue to Home Assistant import](#import-into-home-assistant). Keep any partial export or `failed.bin` private. [irestore v0.4.0 command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
 
 <a id="windows"></a>
 <a id="irestore-on-windows"></a>
@@ -93,7 +118,7 @@ Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0)
 
 ### 1. Download irestore for Windows
 
-From the [latest release](https://github.com/dnicolson/irestore/releases), download the archive matching your PC.
+From the [v0.4.0 release](https://github.com/dnicolson/irestore/releases/tag/v0.4.0), download the archive matching your PC.
 
 Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
 
@@ -221,11 +246,11 @@ Once the wizard has verified restoration and created the JSON file, [continue to
 
 ## Import into Home Assistant
 
-**All methods finish here.** Use your selected HAP CSV/JSON, the wizard's JSON output, or irestore's complete `keychain.json`.
+**All methods finish here.** Use irestore's complete `keychain.json`, the wizard's JSON output, or a selected HAP CSV/JSON export containing the actual key values.
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
 2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged (up to 2 MiB for irestore JSON, 128 KiB for other exports), or choose **Enter controller credentials** for the masked private-key form.
-3. Submit the native form. HA checks identities, key pairs, pins and permissions. Confirm fresh temperature/humidity readings; follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
+3. Submit the form. The integration matches accessory records to the HomePods you selected and checks the controller's permissions. Confirm fresh temperature and humidity readings, and follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
 
 ### Clean up after successful setup
 
