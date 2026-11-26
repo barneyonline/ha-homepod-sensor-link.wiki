@@ -246,11 +246,21 @@ Once the wizard has verified restoration and created the JSON file, [continue to
 
 ## Import into Home Assistant
 
-**All methods finish here.** Use irestore's complete `keychain.json`, the wizard's JSON output, or a selected HAP CSV/JSON export containing the actual key values.
+**All methods finish here.** Use irestore's `keychain.json` or a [selected-record copy](#import-selected-records-from-irestore), the wizard's JSON output, or a selected HAP CSV/JSON export containing the actual key values.
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
 2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged (up to 2 MiB for irestore JSON, 128 KiB for other exports), or choose **Enter controller credentials** for the masked private-key form.
 3. Submit the form. The integration matches accessory records to the HomePods you selected and checks the controller's permissions. Confirm fresh temperature and humidity readings, and follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
+
+### Import selected records from irestore
+
+If the complete `keychain.json` import fails, or the file exceeds 2 MiB, try a smaller JSON file containing only the HomeKit pairing records. This works with the same **Paste a CSV or JSON export** form.
+
+1. In a local text editor, create a new private file starting with `{"General":[]}`. Copy entire objects from the original file's `General` array into the new array, separated by commas.
+2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
+3. Preserve every field of each copied object, including `_fieldOrder` and `_fieldTypes`. Paste the entire smaller JSON file into the form and submit it.
+
+If you already have the individual values, **Enter controller credentials** accepts the controller identifier and its 64-character hexadecimal private key. For a new HomePod, also supply its accessory identifier and 64-character hexadecimal public key.
 
 ### Clean up after successful setup
 
