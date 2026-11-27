@@ -254,13 +254,13 @@ Once the wizard has verified restoration and created the JSON file, [continue to
 
 ### Import selected records from irestore
 
-The limit for irestore JSON is **2 MiB in HomePod Sensor Link v1.3.0**. Builds with the larger import limit show **6 MiB** on the paste form. Other CSV and JSON formats have a 128 KiB limit. All limits measure UTF-8 bytes.
+The limit for irestore JSON is **2 MiB in HomePod Sensor Link v1.3.0**. HomePod Sensor Link **v1.3.1** raises it to **6 MiB**. Other CSV and JSON formats have a 128 KiB limit. All limits measure UTF-8 bytes.
 
 If the full `keychain.json` exceeds the limit or fails to import, make a smaller local copy and use the same **Paste a CSV or JSON export** form.
 
 ### Reduce the export with the local tool
 
-If your HomePod Sensor Link source checkout includes the reducer, run this command from that checkout with Python 3. Replace the example path with the path to your irestore export.
+Run this command with Python 3 from a HomePod Sensor Link v1.3.1 or newer source checkout. Replace the example path with the path to your **original** irestore export.
 
 ```sh
 python3 scripts/reduce_irestore_export.py "/path/to/keychain.json"
@@ -270,9 +270,9 @@ On Windows, run the same command with `py -3` in place of `python3` and use your
 
 ### Reduce the export in a text editor
 
-1. In a local text editor, create a new private file starting with `{"General":[]}`. Copy entire objects from the original file's `General` array into the new array, separated by commas.
-2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
-3. Preserve every field of each copied object, including `_fieldOrder` and `_fieldTypes`. Paste the entire smaller JSON file into the form and submit it.
+1. In a local text editor, create a new private file starting with `{"General":[]}`. Copy entire objects from the original file's `General` array into the new array. Put commas between objects and close the array and object with `]}` after the final record.
+2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. A controller record can carry the description **Backup of identity used to pair with HomeKit accessories**. The integration uses the record's declared fields and validates the key pair. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
+3. Preserve every field of each copied object, including `_fieldOrder` and `_fieldTypes`. Paste the entire smaller JSON file into the form and submit it. If the form says **The export could not be read**, check the `General` wrapper and commas, or run the local reducer on the original export to create a fresh copy.
 
 If you already have the individual values, **Enter controller credentials** accepts the controller identifier and its 64-character hexadecimal private key. For a new HomePod, also supply its accessory identifier and 64-character hexadecimal public key.
 
