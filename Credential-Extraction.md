@@ -249,12 +249,26 @@ Once the wizard has verified restoration and created the JSON file, [continue to
 **All methods finish here.** Use irestore's `keychain.json` or a [selected-record copy](#import-selected-records-from-irestore), the wizard's JSON output, or a selected HAP CSV/JSON export containing the actual key values.
 
 1. Add **HomePod Sensor Link**, or use **Reconfigure → Add or import devices** on the existing entry. Select your HomePods.
-2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged (up to 2 MiB for irestore JSON, 128 KiB for other exports), or choose **Enter controller credentials** for the masked private-key form.
+2. From a **local HA administrator session**, choose **Paste a CSV or JSON export** and paste the file’s contents unchanged within the limit shown on the form, or choose **Enter controller credentials** for the masked private-key form.
 3. Submit the form. The integration matches accessory records to the HomePods you selected and checks the controller's permissions. Confirm fresh temperature and humidity readings, and follow [setup and retry guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) if incomplete.
 
 ### Import selected records from irestore
 
-If the complete `keychain.json` import fails, or the file exceeds 2 MiB, try a smaller JSON file containing only the HomeKit pairing records. This works with the same **Paste a CSV or JSON export** form.
+The limit for irestore JSON is **2 MiB in HomePod Sensor Link v1.3.0**. Builds with the larger import limit show **6 MiB** on the paste form. Other CSV and JSON formats have a 128 KiB limit. All limits measure UTF-8 bytes.
+
+If the full `keychain.json` exceeds the limit or fails to import, make a smaller local copy and use the same **Paste a CSV or JSON export** form.
+
+### Reduce the export with the local tool
+
+If your HomePod Sensor Link source checkout includes the reducer, run this command from that checkout with Python 3. Replace the example path with the path to your irestore export.
+
+```sh
+python3 scripts/reduce_irestore_export.py "/path/to/keychain.json"
+```
+
+On Windows, run the same command with `py -3` in place of `python3` and use your Windows path. Keep the source file in the private local folder used for irestore. The tool writes a new `homepod-irestore-….json` file beside it. Open the new file locally and paste its contents into Home Assistant.
+
+### Reduce the export in a text editor
 
 1. In a local text editor, create a new private file starting with `{"General":[]}`. Copy entire objects from the original file's `General` array into the new array, separated by commas.
 2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
