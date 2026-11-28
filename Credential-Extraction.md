@@ -47,14 +47,31 @@ iPhone Backup Explorer v1.4.4 can export binary HomeKit keys as text such as `64
 
 ### 1. Download irestore for macOS
 
-Download `checksums.txt` and the archive for your Mac from the [v0.4.0 release](https://github.com/dnicolson/irestore/releases/tag/v0.4.0).
+Open **Terminal** from **Applications → Utilities** or search for it in Spotlight. Paste the entire block below and press Return. It downloads the matching [irestore v0.4.0 release files](https://github.com/dnicolson/irestore/releases/tag/v0.4.0), checks the archive's SHA-256, and extracts the `irestore` executable into a new folder in Downloads.
 
-| Mac | Archive |
-|---|---|
-| Apple silicon | `irestore_0.4.0_darwin_arm64.tar.gz` |
-| Intel | `irestore_0.4.0_darwin_amd64.tar.gz` |
+```sh
+(
+  set -e
+  case "$(uname -m)" in
+    arm64) mac_arch=arm64 ;;
+    x86_64) mac_arch=amd64 ;;
+    *) printf 'This Mac architecture is unsupported.\n' >&2; exit 1 ;;
+  esac
+  umask 077
+  install_dir=$(mktemp -d "$HOME/Downloads/irestore-0.4.0.XXXXXX")
+  cd "$install_dir"
+  irestore_release=https://github.com/dnicolson/irestore/releases/download/v0.4.0
+  irestore_archive="irestore_0.4.0_darwin_${mac_arch}.tar.gz"
+  curl -fsSL --proto '=https' --proto-redir '=https' -o checksums.txt "$irestore_release/checksums.txt"
+  curl -fsSL --proto '=https' --proto-redir '=https' -o "$irestore_archive" "$irestore_release/$irestore_archive"
+  awk -v name="$irestore_archive" '$2 == name { print }' checksums.txt | shasum -a 256 -c
+  tar -xzf "$irestore_archive" irestore
+  ./irestore
+  open "$install_dir"
+)
+```
 
-Run `shasum -a 256 "/path/to/archive.tar.gz"` in Terminal and compare the result with the matching entry in `checksums.txt`. If they match, extract the archive to a local folder. Keep normal macOS security checks enabled.
+Look for `OK` after the archive name and `Usage:` from irestore. Finder opens the folder containing the executable. Keep it handy for step 3. If the checksum fails, download a fresh copy from the release page.
 
 <a id="ios-create-an-encrypted-backup"></a>
 <a id="1-create-an-encrypted-local-backup"></a>
@@ -76,24 +93,45 @@ Use the individual backup folder containing `Manifest.plist`, `Manifest.db`, `In
 
 ### 3. Export in macOS Terminal
 
-The export can contain passwords and keys unrelated to HomeKit. Run these commands from Terminal. Replace the two example paths with the extracted executable and the individual backup folder, keeping the quotes.
+Have both Finder locations handy. Use the extracted `irestore` file from step 1 and the individual backup folder from **Show in Finder** in step 2.
 
-```sh
-(
-  umask 077
-  work=$(mktemp -d "$HOME/HomePodSensorLink-irestore.XXXXXX") || exit 1
-  cd "$work" || exit 1
-  if "/absolute/path/to/irestore" "/absolute/path/to/device-backup-folder" dumpkeys keychain.json > /dev/null &&
-     [ -s keychain.json ]; then
-    printf 'Export saved to %s/keychain.json\n' "$work"
-  else
-    printf 'Extraction failed. Keep %s private.\n' "$work" >&2
-    exit 1
-  fi
-)
-```
+1. In Terminal, type `irestore_bin=` with no space after `=`. Drag the extracted `irestore` file onto that Terminal line, then press Return.
+2. In the same Terminal window, type `backup_dir=` with no space after `=`. Drag the individual backup folder onto the line, then press Return. Terminal inserts the paths with spaces escaped. [Drag items into Terminal](https://support.apple.com/guide/terminal/drag-items-into-a-terminal-window-trml106/mac)
+3. Paste this entire block and press Return.
 
-Enter the **backup encryption password** at the hidden prompt. If the command prints the saved file's path, [continue to Home Assistant import](#import-into-home-assistant). Keep any partial export or `failed.bin` private. [irestore v0.4.0 command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
+   ```sh
+   (
+     if [ ! -x "${irestore_bin:-}" ]; then
+       printf 'Choose the extracted irestore executable in step 1 above.\n' >&2
+       exit 1
+     fi
+     if [ -z "${backup_dir:-}" ] || [ ! -f "$backup_dir/Manifest.plist" ] ||
+        [ ! -f "$backup_dir/Manifest.db" ]; then
+       printf 'Choose the individual backup folder from Show in Finder.\n' >&2
+       exit 1
+     fi
+     if [ "$(plutil -extract IsEncrypted raw -o - "$backup_dir/Manifest.plist")" != true ]; then
+       printf 'Choose a readable encrypted local backup.\n' >&2
+       exit 1
+     fi
+     umask 077
+     export_dir=$(mktemp -d "$HOME/HomePodSensorLink-irestore.XXXXXX") || exit 1
+     cd "$export_dir" || exit 1
+     if "$irestore_bin" "$backup_dir" dumpkeys keychain.json > /dev/null &&
+        [ -s keychain.json ]; then
+       printf '\nExport saved to %s/keychain.json\n' "$export_dir"
+       open "$export_dir"
+     else
+       printf '\nExtraction failed. Keep %s private.\n' "$export_dir" >&2
+       exit 1
+     fi
+   )
+   ```
+
+4. When Terminal shows `Backup Password:`, type the **backup encryption password** and press Return. Terminal keeps your typing hidden. If the password is rejected, rerun the export block with the password used for that backup.
+5. When Terminal prints `Export saved to`, Finder opens the private folder with `keychain.json`. [Make a reduced copy for Home Assistant](#import-selected-records-from-irestore).
+
+The original export, partial files and any `failed.bin` can contain sensitive data. Keep them in the private folder. [irestore v0.4.0 command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
 
 <a id="windows"></a>
 <a id="irestore-on-windows"></a>
