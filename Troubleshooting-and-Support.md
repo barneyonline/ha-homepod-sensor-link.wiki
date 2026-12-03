@@ -20,9 +20,39 @@ AirPlay (`_airplay._tcp`) and the HomeKit sensor service (`_hap._tcp`) advertise
 
 Use an HA administrator session on the local network. Credential forms are tied to the administrator who started the setup flow. Start a new flow if that administrator changes. Trusted proxies must preserve the real client address.
 
-Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Selected HAP CSV and the existing pairing JSON formats have a **128 KiB** limit. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
+Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
 
-Native irestore `keychain.json` import is implemented on `main` but is not included in the latest published release, **v0.2.0**, as of 9 November 2026. Builds containing that feature accept up to **2 MiB of UTF-8 irestore JSON**; older builds reject the raw dump. Check the [release notes](https://github.com/barneyonline/ha-homepod-sensor-link/releases) for the build you installed. The manifest version alone does not distinguish an unreleased development checkout from the v0.2.0 release.
+### Export size limits
+
+Limits are measured in UTF-8 bytes.
+
+| Export format | HomePod Sensor Link version | Limit |
+| --- | --- | --- |
+| irestore v0.4.0 `keychain.json` | v1.3.1 and later | 6 MiB |
+| irestore v0.4.0 `keychain.json` | v1.0.0 through v1.3.0 | 2 MiB |
+| Selected HAP CSV or other supported JSON | All supported versions | 128 KiB |
+
+The [v1.3.1 release](https://github.com/barneyonline/ha-homepod-sensor-link/releases/tag/v1.3.1) raised the irestore limit and added the local reduction tool.
+
+### Reduce an irestore export
+
+If the full `keychain.json` exceeds the limit or fails to import, make a smaller local copy that contains the HomeKit pairing records. Use **Paste a CSV or JSON export** to import that copy.
+
+#### Reduce the export with the local tool
+
+Run this command with Python 3 from a HomePod Sensor Link v1.3.1 or newer source checkout. Replace the example path with the path to your **original** irestore export.
+
+```sh
+python3 scripts/reduce_irestore_export.py "/path/to/keychain.json"
+```
+
+On Windows, run the same command with `py -3` in place of `python3` and use your Windows path. Keep the source file in the private local folder used for irestore. The tool writes a new `homepod-irestore-….json` file beside it. Open the new file locally and paste its contents into Home Assistant.
+
+#### Reduce the export in a text editor
+
+1. In a local text editor, create a new private file starting with `{"General":[]}`. Copy entire objects from the original file's `General` array into the new array. Put commas between objects and close the array and object with `]}` after the final record.
+2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. A controller record can carry the description **Backup of identity used to pair with HomeKit accessories**. The integration uses the record's declared fields and validates the key pair. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
+3. Preserve every field of each copied object, including `_fieldOrder` and `_fieldTypes`. Paste the entire smaller JSON file into the form and submit it. If the form says **The export could not be read**, check the `General` wrapper and commas, or run the local reducer on the original export to create a fresh copy.
 
 ## Setup is pending after restart
 
@@ -53,6 +83,6 @@ An unchanged numeric value can still be a fresh reading. Inspect `last_completed
 
 ## Reporting a problem
 
-Record the integration version, HA version, HomePod model/software, whether a device needs a separate connection or is already configured, recovery policy, controlled status/error category and steps to reproduce. Curated integration diagnostics use anonymous device ordinals, but review any attachment yourself before sharing.
+Record the integration version, HA version, HomePod model/software, whether a device needs a separate connection or is already configured, recovery policy, controlled status/error category and steps to reproduce. For credential import problems, include the extraction tool and operating system versions and the record count if known. Curated integration diagnostics use anonymous device ordinals, but review any attachment yourself before sharing.
 
 Never attach keys, import files, backups, complete HA storage, addresses, controller/device IDs, household names, raw exceptions or unreviewed logs. For security concerns, follow the [security reporting guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security).

@@ -8,7 +8,7 @@
 
 - Temperature/humidity sensors require HomePod mini or HomePod (2nd generation), software 16.3+.
 - An export may omit required HomeKit records or contain incomplete key values. The HA integration imports credentials you provide; it does not extract backups or keychains. See the [credential extraction methods](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) for macOS and Windows.
-- Native irestore JSON import is implemented on `main` but is not part of the published v0.2.0 release as of 9 November 2026. Its 2 MiB input allowance applies only to builds containing that feature; other accepted CSV/JSON formats retain a 128 KiB limit. See [credential import troubleshooting](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#credential-import-is-refused).
+- Native irestore JSON and other supported credential exports have different size limits. See [export size limits](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#export-size-limits) for the limits and version requirements.
 - The macOS wizard requires an Apple silicon Mac, Python 3.9+, Xcode or its Command Line Tools and a valid Apple Development certificate. SIP/AMFI changes and restarts are manual.
 - Measurements use dedicated integration-owned controllers. Native HomeKit entries and history remain separate.
 - A dedicated User pairing reduces administrator authority but is not an accessory-enforced temperature-only capability.
