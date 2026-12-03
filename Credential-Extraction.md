@@ -34,7 +34,7 @@ Choose the method for your computer. Each option has its own complete section be
 ## Option 1: irestore (macOS)
 
 > [!NOTE]
-> **Recommended starting point for macOS.** This method is experimental and uses an encrypted local iPhone or iPad backup.
+> **Recommended starting point for macOS.**
 
 iPhone Backup Explorer v1.4.4 can export binary HomeKit keys as text such as `64 bytes (binary)` or `32 bytes (binary)` in the CSV's `Password` column. Those rows contain only byte counts. If you already made an encrypted local backup, use that backup with irestore to generate a fresh export. [Issue #30](https://github.com/barneyonline/ha-homepod-sensor-link/issues/30)
 
@@ -140,7 +140,7 @@ The original export, partial files and any `failed.bin` can contain sensitive da
 ## Option 2: irestore (Windows)
 
 > [!NOTE]
-> **Recommended for Windows.** This method is experimental.
+> **Recommended for Windows.**
 
 Use [irestore v0.4.0](https://github.com/dnicolson/irestore/releases/tag/v0.4.0) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
 
