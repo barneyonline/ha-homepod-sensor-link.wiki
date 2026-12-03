@@ -21,9 +21,9 @@ Choose the method for your computer. Each option has its own complete section be
 
 | Option | Platform | Method |
 |---|---|---|
-| 1 | macOS | [irestore](#option-1-irestore-macos) |
-| 2 | Windows | [irestore](#option-2-irestore-windows) |
-| 3 | macOS | [Direct extraction wizard](#option-3-direct-extraction-wizard-macos) |
+| [1](#option-1-irestore-macos) | macOS | irestore |
+| [2](#option-2-irestore-windows) | Windows | irestore |
+| [3](#option-3-direct-extraction-wizard-macos) | macOS | Direct extraction wizard |
 
 <a id="macos"></a>
 <a id="irestore-on-macos"></a>
