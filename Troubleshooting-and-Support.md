@@ -8,19 +8,23 @@
 
 ## Discovery shows no devices
 
-Check that HA and the HomePods are reachable on the local network and that your network allows HAP/mDNS traffic between them. Only public HAP discovery results and this integration’s retained setup records appear; native HomeKit entries are never inspected.
+Check that the HomePods are powered on and your local network allows HomeKit and mDNS traffic between them and Home Assistant.
 
 HomePods already managed by this integration are hidden from the add-device list. Use **Manage existing devices** for those devices. If the list is empty, choose **Search again** or **Import pairing export**. A failed search has its own error screen. Searching again keeps the current import; importing a new export replaces it.
 
 ## Some HomePods appear only in AirPlay discovery
 
-AirPlay (`_airplay._tcp`) and the HomeKit sensor service (`_hap._tcp`) advertise separately. Seeing a speaker in AirPlay does not supply its HAP endpoint. If HAP multicast browsing is incomplete, use **Reconfigure → Import pairing export to find missing devices** with an authorised aiohomekit dictionary containing address hints. The integration sends bounded directed HAP DNS-SD queries through temporary unicast UDP reply sockets, reads current ports from fresh replies, and returns to device selection before pairing. Check local connectivity if those queries also fail; exported ports may be stale.
+AirPlay and HomeKit sensors advertise separately. If a HomePod appears in AirPlay but setup cannot find it, choose **Reconfigure → Import pairing export to find missing devices** with an authorised aiohomekit pairing export containing local address hints. Review the devices found and check network connectivity if discovery still fails.
 
 ## Credential import is refused
 
-Use an HA administrator session on the local network. Credential forms are tied to the administrator who started the setup flow. Start a new flow if that administrator changes. Trusted proxies must preserve the real client address.
+Start the setup flow from a local Home Assistant administrator session, and start a new flow if the administrator changes. If Home Assistant is behind a proxy, check the [client address requirements](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security#import-and-transport).
 
 Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
+
+### CSV contains byte counts
+
+If a CSV field reads `64 bytes (binary)` or `32 bytes (binary)`, it contains a byte count in place of a key. Export `keychain.json` from the encrypted backup with irestore. [Reported iPhone Backup Explorer example](https://github.com/barneyonline/ha-homepod-sensor-link/issues/30)
 
 ### Export size limits
 
@@ -54,35 +58,35 @@ On Windows, run the same command with `py -3` in place of `python3` and use your
 2. Keep records whose `agrp` is `com.apple.hap.pairing`, or `Y29tLmFwcGxlLmhhcC5wYWlyaW5n` when the declared type for `agrp` is `[]uint8`. Keep the live **HomeKit Pairing Identity** or **HomeKit Pairing Identity Backup** records and the **Paired HomeKit Accessory** records for your HomePods. A controller record can carry the description **Backup of identity used to pair with HomeKit accessories**. The integration uses the record's declared fields and validates the key pair. Leave out deleted records (`tomb` set to `1`) and **BTLE HomeKit Accessory Identifier** rows. If you are unsure which paired accessory row matches a selected HomePod, keep the candidates so the integration can match them.
 3. Preserve every field of each copied object, including `_fieldOrder` and `_fieldTypes`. Paste the entire smaller JSON file into the form and submit it. If the form says **The export could not be read**, check the `General` wrapper and commas, or run the local reducer on the original export to create a fresh copy.
 
+## Some imported HomePods were skipped
+
+A single export can add the selected HomePods whose accessory identities match and whose administrator credentials are verified. Import again with credentials that cover the skipped devices. Devices already managed with a matching saved identity are kept. Choose **Search again** if you expected another device.
+
 ## Setup is pending after restart
 
-Select **Reconfigure → Manage existing devices**, choose the HomePod, then choose **Resume setup** to continue with the saved controller identity. **Cancel setup** keeps it paused. Review the confirmation before submitting. Ready devices continue independently.
+Select **Reconfigure → Manage existing devices**, choose the HomePod, then select **Resume setup** to continue with its saved controller identity.
 
 ## Monitoring has stalled
 
-From v0.2.0, the integration raises a Repairs issue and persistent notification when a monitored device has no completed check for fifteen minutes. Inspect the Sensor access diagnostic's `last_completed` attribute and status. A changing `last_checked` value only shows that an attempt started.
-
-Check connectivity and reload the integration if checks remain stalled. The alert clears when checks resume. A completed failed check also clears a stalled-check alert, so investigate the status separately if sensor access is still failing. See [monitoring alerts](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop).
+Check connectivity and inspect `last_completed` in the **Sensor access** diagnostic. Reload the integration if checks remain stalled. If the alert clears but readings are still unavailable, use the diagnostic status to investigate the access failure. See [how monitoring alerts work](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#monitoring-alerts).
 
 ## Recovery is waiting or blocked
 
 | Condition | Meaning and next step |
 |---|---|
-| Network/discovery failure | Restore connectivity; these failures never authorise a pairing change |
+| Network or discovery failure | Restore local connectivity |
 | Startup grace or insufficient confirmed failures | Allow the normal five-minute checks to collect evidence |
-| Hourly/daily attempt limit | Wait for the rolling window; repeated manual checks do not bypass it |
+| Hourly or daily attempt limit | Wait for the rolling recovery window |
 | Accepted pairing, sensor publication pending | Check measurement availability; persisted publication retries are bounded |
 | Identity/key/permission mismatch | Investigate the exact device and imported identity; Resume cannot replace the pin |
 | Competing recovery engine | Remove/disable the conflicting helper using its own supported process before using this one |
 
-Removing and re-adding the integration deletes saved credentials and recovery history, requiring setup again. Wait for the recovery window instead.
-
 ## Readings are missing or unchanged
 
-An unchanged numeric value can still be a fresh reading. Inspect `last_completed` and diagnostic status. Integration-owned measurements become unavailable when their latest sample is more than ten minutes old, setup is incomplete or access is blocked.
+Compare the [measurement and diagnostic states](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#entities). If setup is pending, resume it. For unreachable devices, check local connectivity. For blocked devices, review the identity or permission mismatch before attempting setup again.
 
 ## Reporting a problem
 
-Record the integration version, HA version, HomePod model/software, whether a device needs a separate connection or is already configured, recovery policy, controlled status/error category and steps to reproduce. For credential import problems, include the extraction tool and operating system versions and the record count if known. Curated integration diagnostics use anonymous device ordinals, but review any attachment yourself before sharing.
+Record the integration version, HA version, HomePod model/software, whether a device needs a separate connection or is already configured, recovery policy, controlled status/error category and steps to reproduce. For credential import problems, include the extraction tool and operating system versions and the record count if known. Review exported diagnostics before sharing them.
 
 Never attach keys, import files, backups, complete HA storage, addresses, controller/device IDs, household names, raw exceptions or unreviewed logs. For security concerns, follow the [security reporting guidance](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security).

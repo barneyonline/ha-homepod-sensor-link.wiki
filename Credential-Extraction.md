@@ -17,7 +17,7 @@ Prepare controller credentials on your own device, then import selected HAP reco
 
 ## Choose an option
 
-Choose the method for your computer. Each option has its own complete section below. All tools listed here are free.
+Select an option number to jump to its instructions.
 
 | Option | Platform | Method |
 |---|---|---|
@@ -35,8 +35,6 @@ Choose the method for your computer. Each option has its own complete section be
 
 > [!NOTE]
 > **Recommended starting point for macOS.**
-
-iPhone Backup Explorer v1.4.4 can export binary HomeKit keys as text such as `64 bytes (binary)` or `32 bytes (binary)` in the CSV's `Password` column. Those rows contain only byte counts. If you already made an encrypted local backup, use that backup with irestore to generate a fresh export. [Issue #30](https://github.com/barneyonline/ha-homepod-sensor-link/issues/30)
 
 ### Before starting on macOS
 
@@ -131,7 +129,7 @@ Have both Finder locations handy. Use the extracted `irestore` file from step 1 
 4. When Terminal shows `Backup Password:`, type the **backup encryption password** and press Return. Terminal keeps your typing hidden. If the password is rejected, rerun the export block with the password used for that backup.
 5. When Terminal prints `Export saved to`, Finder opens the private folder with `keychain.json`. [Continue to Home Assistant import](#import-into-home-assistant).
 
-The original export, partial files and any `failed.bin` can contain sensitive data. Keep them in the private folder. [irestore v0.4.0 command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
+The original export, partial files and any `failed.bin` can contain sensitive data. Keep them in the private folder. [irestore command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
 
 <a id="windows"></a>
 <a id="irestore-on-windows"></a>
@@ -141,8 +139,6 @@ The original export, partial files and any `failed.bin` can contain sensitive da
 
 > [!NOTE]
 > **Recommended for Windows.**
-
-Use [irestore](https://github.com/dnicolson/irestore/releases) to export readable keychain records from an encrypted local iPhone/iPad backup. It is free and open source.
 
 ### Before starting on Windows
 
@@ -158,7 +154,7 @@ Use [irestore](https://github.com/dnicolson/irestore/releases) to export readabl
 
 On the [irestore releases page](https://github.com/dnicolson/irestore/releases), find v0.4.0 and download the archive matching your PC.
 
-Extract the archive to a local folder. Windows 11 can extract it in File Explorer; if your Windows version cannot, use `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
+Extract the archive to a local folder. Use File Explorer if it supports the archive, or run `tar -xzf "C:\path\to\archive.tar.gz"` from a folder you choose.
 
 <a id="2-create-and-locate-the-encrypted-backup"></a>
 

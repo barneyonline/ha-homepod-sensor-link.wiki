@@ -6,15 +6,7 @@
 
 # Known limitations
 
-- Temperature/humidity sensors require HomePod mini or HomePod (2nd generation), software 16.3+.
-- An export may omit required HomeKit records or contain incomplete key values. The HA integration imports credentials you provide; it does not extract backups or keychains. See the [credential extraction methods](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) for macOS and Windows.
-- Native irestore JSON and other supported credential exports have different size limits. See [export size limits](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#export-size-limits) for the limits and version requirements.
-- The macOS wizard requires an Apple silicon Mac, Python 3.9+, Xcode or its Command Line Tools and a valid Apple Development certificate. SIP/AMFI changes and restarts are manual.
-- Measurements use dedicated integration-owned controllers. Native HomeKit entries and history remain separate.
-- A dedicated User pairing reduces administrator authority but is not an accessory-enforced temperature-only capability.
-- HTTP import sends credentials without encryption; use HTTPS to protect them in transit.
-- Creating a dedicated connection requires administrator credentials and accessory identity even when recovery is disabled. A readable temperature/humidity sensor layout is required.
-- Resume and re-import require the original controller identity and keys.
-- Removal deletes local owned credentials and recovery history, but does not revoke on-device pairing records or erase backups/exports.
-
-See [credential extraction](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction), [setup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) and [security](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security) for practical guidance.
+- HomePod Sensor Link needs a reachable HomeKit service with readable temperature and humidity sensors. Apple added these readings to the original HomePod mini and HomePod (2nd generation) in software 16.3. [Apple’s HomePod software notes](https://support.apple.com/en-us/108045)
+- HomePod mini 2 has temperature and humidity sensors. Compatibility with HomePod Sensor Link is unverified. [Apple’s HomePod mini 2 specifications](https://support.apple.com/en-us/149360)
+- Each new sensor connection requires independently obtained administrator credentials and the HomePod’s accessory identity, even with recovery off.
+- Resuming setup or re-importing credentials for an existing device uses its original pinned identities and keys. See [device management](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#device-management).

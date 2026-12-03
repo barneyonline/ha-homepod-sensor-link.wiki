@@ -6,31 +6,27 @@
 
 # Using the integration
 
-One integration entry manages one or more HomePods. Add or manage devices through Settings → Devices & services → HomePod Sensor Link → Reconfigure.
+One integration entry manages one or more HomePods.
 
 ## Entities
 
 | Entity | Purpose |
 |---|---|
-| Temperature | Fresh authenticated Celsius reading for a newly provisioned device |
-| Humidity | Fresh authenticated relative humidity percentage for a newly provisioned device |
+| Temperature | Authenticated temperature reading in Celsius |
+| Humidity | Authenticated relative humidity reading as a percentage |
 | Sensor access diagnostic | Current check/recovery state and completed-check timestamps |
-
-All temperature/humidity sensors use integration-owned regular User controllers. Native HomeKit entries, pairings and history remain untouched.
 
 <img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
 
-Measurements can stay constant while fresh reads continue. Use the diagnostic's `last_completed` attribute to see when a check last finished, and its status to identify access failures. `last_checked` records when an attempt started; it can advance even if that attempt hangs. Owned measurements become unavailable when setup is incomplete, access is blocked or their sample is more than ten minutes old.
+Measurements can stay constant while fresh reads continue. In the **Sensor access** diagnostic, `last_completed` shows when the last check finished and `last_checked` shows when the latest attempt started. Use the diagnostic status to identify access failures. Measurements are unavailable until the pairing is verified and a fresh sample arrives. They also become unavailable when the device is paused or blocked, or the sample is more than ten minutes old.
 
 ## Monitoring alerts
 
-From v0.2.0, stalled-check monitoring is built in. If a monitored HomePod has no completed check for fifteen minutes, the integration creates a Repairs issue and a persistent notification. The alert clears when checks resume. Paused or blocked devices and devices awaiting credentials are excluded.
-
-This monitoring also runs when automatic pairing recovery is disabled. It reports stalled checks; it does not make pairing changes. See [automation examples](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-checks-stop) for details and optional notifications.
+After fifteen minutes without a completed check, the integration raises a **HomePod Sensor Link monitoring has stalled** Repairs issue and a persistent notification. A completed check clears the alert for that device, even if sensor access failed. Monitoring works with pairing recovery disabled. Paused or blocked devices and devices awaiting credentials are excluded. See [automation examples](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Automation-Examples#alert-when-a-measurement-is-unavailable) for optional unavailable-measurement alerts.
 
 ## Device names and areas
 
-Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**.
+Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**. The integration uses the AirPlay name when it can confirm a unique match. A name you set in Home Assistant takes precedence.
 
 <img alt="Device editor for changing a HomePod name and assigning an area" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/10-device-name-area-light.png" width="580">
 
@@ -45,18 +41,18 @@ Both actions require a Home Assistant administrator and an active integration. N
 
 ## Device management
 
-Open the integration’s menu and choose **Reconfigure** to add or manage HomePods. Under **Manage existing devices**, choose a HomePod first, then choose its action. Review the confirmation before submitting; removal also requires a confirmation checkbox. The recovery action shown matches the device's current setting.
+Open **Settings → Devices & services → HomePod Sensor Link → Reconfigure** to add or manage HomePods. Under **Manage existing devices**, choose a HomePod first, then choose its action. Review the confirmation before submitting; removal also requires a confirmation checkbox. The recovery action shown matches the device's current setting.
 
 <img alt="Reconfigure options for adding devices, importing a pairing export, or managing existing devices" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-light.png" width="580">
 
-When adding devices, review the selection and recovery policy, then complete credential verification. Home Assistant confirms the update while healthy devices keep running.
+To add HomePods, follow the [guided setup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#guided-flow).
 
 <img alt="Confirmation after adding devices to an existing integration" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png" width="580">
 
-Recovery is on by default for newly added devices and requires verified administrator credentials. Monitoring-only setup discards the imported administrator secret after setup completes. Enabling recovery again requires re-importing it.
+Changing the recovery setting may require a fresh credential import. See [pairing and credential lifetime](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security#pairing-and-credential-lifetime).
 
 Previously adopted devices need a separate connection through **Reconfigure → Create separate connections for previously adopted devices**, using independently obtained administrator credentials and accessory identity. This creates new sensor entities with recovery off; update dashboards or automations if needed. Existing dedicated connections retain their entities, history and settings. Native HomeKit entries and history remain untouched.
 
 **Resume setup** continues pending setup using the saved controller identity. **Cancel setup** pauses setup for that device. Ready devices continue working independently.
 
-Removing a device deletes its owned credentials and recovery history. Removing the integration deletes all its owned credentials/history. Accessory pairing records remain on the HomePod; native sensors/history and unrelated storage remain untouched. See [setup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started) and [security](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security).
+See [what removal deletes](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security#removal-and-data) before removing a device or the integration.
