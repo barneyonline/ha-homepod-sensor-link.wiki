@@ -22,6 +22,12 @@
 
 The integration stores credentials and recovery state in `.storage/homepod_sensor_link/data.json` with owner-only permissions. Removing a device deletes its stored credentials and recovery history. Removing the integration also clears its pending imports and private storage. On-device pairing revocation, removal of native HomeKit entries and deletion of external export copies are separate actions.
 
+## Combining credential exports
+
+Only combine authorised exports from the same Apple Home. The tool runs locally and leaves both originals unchanged.
+
+Keep all exports private. After successful setup, delete both original exports and the combined file or move them to secure encrypted storage. Never share keychain exports or credentials.
+
 ## Extraction and support
 
 The [direct macOS extraction procedure](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#option-3-direct-extraction-wizard-macos) requires temporary changes to system protections. Follow its restoration steps immediately after extraction, including after a failure.

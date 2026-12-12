@@ -272,6 +272,12 @@ This prints the instructions; you perform the privileged commands and restarts y
 
 Once the wizard has verified restoration and created the JSON file, [continue to Home Assistant import](#import-into-home-assistant).
 
+## Missing controller credentials
+
+HomePod Sensor Link requires a HomeKit controller identity and the accessory public key for each HomePod.
+
+If your export contains only paired accessory records, you can [recover using another encrypted backup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#recover-using-another-encrypted-backup).
+
 <a id="windows-irestore-export-format"></a>
 <a id="macos-irestore-export-format"></a>
 <a id="4-keep-the-export-private"></a>

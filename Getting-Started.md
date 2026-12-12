@@ -43,6 +43,8 @@ Device names in the screenshots are anonymised.
 
    <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.jpg" width="580">
 
+   > **Missing controller identity?** If you receive `irestore_no_controller`, follow the [recovery instructions](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#recover-using-another-encrypted-backup).
+
    For manual entry, enter the controller identifier and its 64-character hexadecimal private key. For a new HomePod, also enter the accessory identifier and its 64-character hexadecimal public key. The private-key field is masked.
 
    <img alt="Manual controller credential form with a password field for the private key" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/08-manual-credentials-light.jpg" width="580">

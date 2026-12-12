@@ -24,6 +24,35 @@ Start the setup flow from a local Home Assistant administrator session, and star
 
 Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
 
+### No HomeKit controller identity found
+
+If you receive `irestore_no_controller`, your export may contain accessory public keys without the controller credentials needed to authenticate.
+
+#### Recover using another encrypted backup
+
+1. Keep your original `keychain.json` unchanged.
+2. Create an encrypted backup from another iPhone or iPad with administrator access to the same Apple Home.
+3. Extract its keychain using irestore and save it as `admin.json` in a private folder.
+4. Download and unzip the [HomePod Sensor Link source code](https://github.com/barneyonline/ha-homepod-sensor-link/archive/refs/heads/main.zip). In the extracted folder, run the command for your platform. Replace both example paths with your file paths.
+
+   **macOS**
+
+   ```sh
+   python3 scripts/reduce_irestore_export.py "/path/to/keychain.json" --controller-from "/path/to/admin.json"
+   ```
+
+   **Windows PowerShell**
+
+   ```powershell
+   py -3 scripts/reduce_irestore_export.py "C:\path\to\keychain.json" --controller-from "C:\path\to\admin.json"
+   ```
+
+5. Open the new `homepod-irestore-….json` beside your original export and paste its contents into Home Assistant.
+
+The tool keeps your original accessory records and adds possible controller identities from the second export. Home Assistant verifies the credentials and administrator permissions.
+
+If neither export contains a usable controller identity, try another administrator’s device or review the [direct macOS extraction method](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#option-3-direct-extraction-wizard-macos).
+
 ### CSV contains byte counts
 
 If a CSV field reads `64 bytes (binary)` or `32 bytes (binary)`, it contains a byte count in place of a key. Export `keychain.json` from the encrypted backup with irestore. [Reported iPhone Backup Explorer example](https://github.com/barneyonline/ha-homepod-sensor-link/issues/30)
