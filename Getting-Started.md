@@ -8,7 +8,7 @@
 
 ## Before starting
 
-Use Home Assistant **2026.11.0 or newer** on a network that can reach your HomePods. Check the [sensor requirements](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Known-Limitations) before setup.
+HomePod Sensor Link v1.5.0 requires **Home Assistant 2026.12.0 or newer**. Upgrade Home Assistant first if needed. Make sure Home Assistant can reach your HomePods on the local network. Check the [sensor requirements](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Known-Limitations) before setup.
 
 Have independently obtained administrator credentials and each accessory’s identifier and public key ready before starting. Follow the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare the fields or selected export needed during setup.
 
@@ -53,7 +53,7 @@ Device names in the screenshots are anonymised.
 
    <img alt="Credential verification in progress while matching selected HomePods" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/09-verification-light.png" width="580">
 
-6. Confirm fresh temperature and humidity readings for each device that was added. For a partial import, see [how to add the remaining HomePods](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#some-imported-homepods-were-skipped). You can then [name devices and assign areas](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#device-names-and-areas).
+6. The integration checks newly added HomePods immediately. Confirm that temperature and humidity appear as each device returns its first verified readings. For a partial import, see [how to add the remaining HomePods](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#some-imported-homepods-were-skipped). You can then [name devices and assign areas](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Using-the-Integration#device-names-and-areas).
 
 If a device is missing or setup was interrupted, see [discovery](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#discovery-shows-no-devices) or [resuming setup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#setup-is-pending-after-restart).
 

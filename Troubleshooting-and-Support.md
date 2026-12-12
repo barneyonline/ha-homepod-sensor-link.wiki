@@ -60,7 +60,7 @@ On Windows, run the same command with `py -3` in place of `python3` and use your
 
 ## Some imported HomePods were skipped
 
-A single export can add the selected HomePods whose accessory identities match and whose administrator credentials are verified. Import again with credentials that cover the skipped devices. Devices already managed with a matching saved identity are kept. Choose **Search again** if you expected another device.
+A single export can add the selected HomePods whose accessory identities match and whose administrator credentials are verified. Import again with credentials that cover the skipped devices. The integration keeps devices with matching saved identities and skips discovery if every HomePod in the export already matches. Choose **Search again** if you expected another device.
 
 ## Setup is pending after restart
 
@@ -76,7 +76,9 @@ Check connectivity and inspect `last_completed` in the **Sensor access** diagnos
 |---|---|
 | Network or discovery failure | Restore local connectivity |
 | Startup grace or insufficient confirmed failures | Allow the normal five-minute checks to collect evidence |
-| Hourly or daily attempt limit | Wait for the rolling recovery window |
+| Hourly or daily attempt limit | Wait before retrying. **Resume setup** and automatic recovery share a limit of one pairing attempt per HomePod per hour and three per rolling 24 hours. |
+| Cannot disable recovery | Keep recovery enabled until the HomePod is reachable and the next sensor check verifies the previous pairing change. Then try again. |
+| Administrator permission denied | Reauthenticate with the original administrator credentials when prompted. Working sensors can continue reporting readings. |
 | Accepted pairing, sensor publication pending | Check measurement availability; persisted publication retries are bounded |
 | Identity/key/permission mismatch | Investigate the exact device and imported identity; Resume cannot replace the pin |
 | Competing recovery engine | Remove/disable the conflicting helper using its own supported process before using this one |

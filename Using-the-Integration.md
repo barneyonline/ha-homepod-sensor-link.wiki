@@ -6,7 +6,7 @@
 
 # Using the integration
 
-One integration entry manages one or more HomePods.
+One integration entry manages one or more HomePods. At startup, the integration becomes ready after the first authenticated reading and checks the remaining HomePods in the background. If all HomePods are unreachable, Home Assistant retries setup automatically.
 
 ## Entities
 
@@ -26,7 +26,7 @@ After fifteen minutes without a completed check, the integration raises a **Home
 
 ## Device names and areas
 
-Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**. The integration uses the AirPlay name when it can confirm a unique match. A name you set in Home Assistant takes precedence.
+Open **Settings → Devices & services → HomePod Sensor Link** and select the pencil icon beside a device. Enter a name or choose an area, then select **Update**. The integration uses the AirPlay name when it can confirm a unique match. For devices still named `HomePodSensor`, the integration retries AirPlay name discovery every five minutes. A name you set in Home Assistant takes precedence.
 
 <img alt="Device editor for changing a HomePod name and assigning an area" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/10-device-name-area-light.png" width="580">
 
@@ -53,6 +53,6 @@ Changing the recovery setting may require a fresh credential import. See [pairin
 
 Previously adopted devices need a separate connection through **Reconfigure → Create separate connections for previously adopted devices**, using independently obtained administrator credentials and accessory identity. This creates new sensor entities with recovery off; update dashboards or automations if needed. Existing dedicated connections retain their entities, history and settings. Native HomeKit entries and history remain untouched.
 
-**Resume setup** continues pending setup using the saved controller identity. **Cancel setup** pauses setup for that device. Ready devices continue working independently.
+**Resume setup** continues pending setup using the saved controller identity. **Cancel setup** pauses setup for that device. Paused devices stay paused during reauthentication and automatic recovery. **Resume setup** and automatic recovery share the same pairing attempt limits. Ready devices continue working independently.
 
 See [what removal deletes](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security#removal-and-data) before removing a device or the integration.
