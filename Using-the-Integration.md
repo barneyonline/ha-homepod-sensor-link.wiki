@@ -16,7 +16,7 @@ One integration entry manages one or more HomePods. At startup, the integration 
 | Humidity | Authenticated relative humidity reading as a percentage |
 | Sensor access diagnostic | Current check/recovery state and completed-check timestamps |
 
-<img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured-light.png" width="1038">
+<img alt="One HomePod Sensor Link entry with four devices and twelve entities" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/07-four-homepods-configured.jpg" width="480">
 
 Measurements can stay constant while fresh reads continue. In the **Sensor access** diagnostic, `last_completed` shows when the last check finished and `last_checked` shows when the latest attempt started. Use the diagnostic status to identify access failures. Measurements are unavailable until the pairing is verified and a fresh sample arrives. They also become unavailable when the device is paused or blocked, or the sample is more than ten minutes old.
 
@@ -41,13 +41,15 @@ Both actions require a Home Assistant administrator and an active integration. N
 
 ## Device management
 
-Open **Settings → Devices & services → HomePod Sensor Link → Reconfigure** to add or manage HomePods. Under **Manage existing devices**, choose a HomePod first, then choose its action. Review the confirmation before submitting; removal also requires a confirmation checkbox. The recovery action shown matches the device's current setting.
+Open **Settings → Devices & services → HomePod Sensor Link → Reconfigure** to add or manage HomePods.
 
 <img alt="Reconfigure options for adding devices, importing a pairing export, or managing existing devices" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/01-reconfigure-menu-light.png" width="580">
 
 To add HomePods, follow the [guided setup](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#guided-flow).
 
-<img alt="Confirmation after adding devices to an existing integration" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/06-setup-complete-light.png" width="580">
+Under **Manage existing devices**, choose a HomePod first, then choose its action. Review the confirmation before submitting. Removal also requires a confirmation checkbox. The recovery action shown matches the device's current setting.
+
+<img alt="Manage HomePod actions for setup, automatic recovery and removal" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/12-manage-homepod-light.jpg" width="580">
 
 Changing the recovery setting may require a fresh credential import. See [pairing and credential lifetime](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Security#pairing-and-credential-lifetime).
 

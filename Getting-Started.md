@@ -29,9 +29,7 @@ Have independently obtained administrator credentials and each accessory’s ide
 Device names in the screenshots are anonymised.
 
 1. Open **Settings → Devices & services → Add integration → HomePod Sensor Link**. To add devices to an existing entry, use **Reconfigure → Add or import devices**. The integration discovers public HomePod sensor services on the local network.
-2. Select one or more HomePods.
-
-   <img alt="Select the HomePods to add" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/04-select-homepods-light.png" width="580">
+2. Select one or more HomePods. Each gets a separate connection. Existing HomeKit entries and their history stay unchanged.
 
    Recovery is **on by default** for each device; clear it for devices you want to monitor without recovery.
 
@@ -43,11 +41,11 @@ Device names in the screenshots are anonymised.
 
 4. Open your irestore `keychain.json`, wizard JSON output or selected HAP CSV/JSON export in a local text editor and paste its contents unchanged. For irestore, [reduce the export locally](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reduce-an-irestore-export) to keep unrelated keychain records out of the import form. Submit the form to continue.
 
-   <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.png" width="580">
+   <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.jpg" width="580">
 
    For manual entry, enter the controller identifier and its 64-character hexadecimal private key. For a new HomePod, also enter the accessory identifier and its 64-character hexadecimal public key. The private-key field is masked.
 
-   <img alt="Manual controller credential form with a password field for the private key" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/08-manual-credentials-light.png" width="580">
+   <img alt="Manual controller credential form with a password field for the private key" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/08-manual-credentials-light.jpg" width="580">
 
 5. If a pairing JSON export includes address hints, setup searches again and returns to **Select HomePods**. Review the new candidates and recovery choices before continuing. Wait for setup to match the imported records to the selected HomePods, verify controller permissions and report each device’s result. The integration creates a dedicated HomeKit User pairing for each HomePod whose credentials it verifies.
 

@@ -12,6 +12,8 @@ Check that the HomePods are powered on and your local network allows HomeKit and
 
 HomePods already managed by this integration are hidden from the add-device list. Use **Manage existing devices** for those devices. If the list is empty, choose **Search again** or **Import pairing export**. A failed search has its own error screen. Searching again keeps the current import; importing a new export replaces it.
 
+<img alt="No HomePods found with Search again and Import pairing export options" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/13-no-homepods-light.jpg" width="580">
+
 ## Some HomePods appear only in AirPlay discovery
 
 AirPlay and HomeKit sensors advertise separately. If a HomePod appears in AirPlay but setup cannot find it, choose **Reconfigure → Import pairing export to find missing devices** with an authorised aiohomekit pairing export containing local address hints. Review the devices found and check network connectivity if discovery still fails.
