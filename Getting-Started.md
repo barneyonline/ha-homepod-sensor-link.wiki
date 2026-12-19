@@ -39,7 +39,7 @@ Device names in the screenshots are anonymised.
 
    <img alt="Choose a credential export or manual credential entry" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/02-import-method-light.png" width="580">
 
-4. Open your irestore `keychain.json`, wizard JSON output or selected HAP CSV/JSON export in a local text editor and paste its contents unchanged. For irestore, [reduce the export locally](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reduce-an-irestore-export) to keep unrelated keychain records out of the import form. Submit the form to continue.
+4. For irestore, [prepare a reduced file](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#prepare-your-import) first. Open that file, the wizard JSON or your selected HAP CSV/JSON in a local text editor. Paste the entire contents into **CSV or JSON export** and submit.
 
    <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.jpg" width="580">
 

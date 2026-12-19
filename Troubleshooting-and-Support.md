@@ -24,6 +24,18 @@ Start the setup flow from a local Home Assistant administrator session, and star
 
 Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an export. Check for missing keys, mismatched key pairs or conflicting records. A HomeKit setup code cannot replace controller credentials.
 
+### Check the result
+
+| Message or symptom | What to do next |
+|---|---|
+| No HomeKit pairing records | Check that you exported the correct encrypted backup and that the device has access to the intended Apple Home. |
+| `irestore_no_controller` | [Try a second administrator backup](#recover-using-another-encrypted-backup). Accessory keys alone cannot authenticate. |
+| No accessory keys or a missing accessory record | Use the original export with the paired accessory records for the missing HomePods. Adding a controller alone cannot supply those records. |
+| `irestore_controller_key_mismatch` or `irestore_conflicting_records` | Start with a fresh encrypted backup from one administrator. Keep key pairs together and leave the original files unchanged. |
+| `irestore_invalid_records` or `irestore_unsupported_key_format` | Export again with irestore v0.4.0. Use the complete JSON file. If the problem persists, report only the error code. |
+| File too large | [Reduce the export](#reduce-an-irestore-export). If it still exceeds 6 MiB or there are more than 64 records of either kind, select fewer complete records. |
+| Checks pass but a HomePod is missing | [Check discovery](#discovery-shows-no-devices). The accessory count can include other HomeKit devices. |
+
 ### No HomeKit controller identity found
 
 If you receive `irestore_no_controller`, your export may contain accessory public keys without the controller credentials needed to authenticate.
@@ -33,7 +45,7 @@ If you receive `irestore_no_controller`, your export may contain accessory publi
 1. Keep your original `keychain.json` unchanged.
 2. Create an encrypted backup from another iPhone or iPad with administrator access to the same Apple Home.
 3. Extract its keychain using irestore and save it as `admin.json` in a private folder.
-4. Download and unzip the [HomePod Sensor Link source code](https://github.com/barneyonline/ha-homepod-sensor-link/archive/refs/heads/main.zip). In the extracted folder, run the command for your platform. Replace both example paths with your file paths.
+4. Download and unzip the [HomePod Sensor Link source code](https://github.com/barneyonline/ha-homepod-sensor-link/archive/refs/tags/v1.5.2.zip). In the extracted folder, run the command for your platform. Replace both example paths with your file paths.
 
    **macOS**
 
@@ -48,6 +60,8 @@ If you receive `irestore_no_controller`, your export may contain accessory publi
    ```
 
 5. Open the new `homepod-irestore-….json` beside your original export and paste its contents into Home Assistant.
+
+If the tool reports that the original already contains possible controller records, try the original on its own first. If Home Assistant still reports `irestore_no_controller`, use a separate copy containing only confirmed accessory records as the first file. Stop if you cannot identify them.
 
 The tool keeps your original accessory records and adds possible controller identities from the second export. Home Assistant verifies the credentials and administrator permissions.
 
@@ -71,17 +85,47 @@ The [v1.3.1 release](https://github.com/barneyonline/ha-homepod-sensor-link/rele
 
 ### Reduce an irestore export
 
-If the full `keychain.json` exceeds the limit or fails to import, make a smaller local copy that contains the HomeKit pairing records. Use **Paste a CSV or JSON export** to import that copy.
+Reduce every irestore export before copying it to the clipboard, even if it fits the form. The smaller file still contains private keys. Keep both files outside synced or shared folders.
 
 #### Reduce the export with the local tool
 
-Run this command with Python 3 from a HomePod Sensor Link v1.3.1 or newer source checkout. Replace the example path with the path to your **original** irestore export.
+Download and unzip the [v1.5.2 source code](https://github.com/barneyonline/ha-homepod-sensor-link/archive/refs/tags/v1.5.2.zip). Open Terminal or PowerShell in the extracted folder containing `scripts`. With Python 3 installed, run the command for your computer. Replace the example path with the location of your original export.
+
+**macOS**
 
 ```sh
 python3 scripts/reduce_irestore_export.py "/path/to/keychain.json"
 ```
 
-On Windows, run the same command with `py -3` in place of `python3` and use your Windows path. Keep the source file in the private local folder used for irestore. The tool writes a new `homepod-irestore-….json` file beside it. Open the new file locally and paste its contents into Home Assistant.
+**Windows PowerShell**
+
+```powershell
+py -3 scripts/reduce_irestore_export.py "C:\path\to\keychain.json"
+```
+
+The tool names a new `homepod-irestore-….json` beside the original. [Import that file](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#import-into-home-assistant). The released tool checks formats only. If it stops, [check the result](#check-the-result).
+
+#### Check key pairs locally before adding devices
+
+**Unreleased** · The development reducer adds `--validate`. This option is unavailable in v1.5.2. Use the following commands only with a source checkout whose `--help` lists that option. The first two commands set up an isolated Python environment once.
+
+**macOS**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install cryptography
+.venv/bin/python scripts/reduce_irestore_export.py --validate "/path/to/keychain.json"
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install cryptography
+.\.venv\Scripts\python.exe scripts/reduce_irestore_export.py --validate "C:\path\to\keychain.json"
+```
+
+You can add `--controller-from` and the second file path when [using another backup](#recover-using-another-encrypted-backup). The tool checks controller key pairs and counts unique accessory records before writing the reduced file. A failed check creates no new file. Home Assistant still needs to match the HomePods, connect to them and verify permissions.
 
 #### Reduce the export in a text editor
 

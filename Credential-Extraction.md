@@ -6,7 +6,9 @@
 
 # Controller-key extraction
 
-Prepare controller credentials on your own device, then import selected HAP records or a native irestore keychain JSON export into Home Assistant.
+Start with an encrypted local backup of an iPhone or iPad that an administrator uses for the intended Apple Home. Export the keychain with irestore, reduce it on your computer, then paste the smaller file into Home Assistant.
+
+Already have `keychain.json`? [Prepare your import](#prepare-your-import). If you have a selected HAP export or the macOS wizard’s JSON file, [skip to import](#import-into-home-assistant).
 
 <a id="choose-your-route"></a>
 <a id="choose-an-option"></a>
@@ -17,13 +19,13 @@ Prepare controller credentials on your own device, then import selected HAP reco
 
 ## Choose an option
 
-Select an option number to jump to its instructions.
+Choose your computer below. Both backup methods leave your Mac or PC security settings unchanged.
 
 | Option | Platform | Method |
 |---|---|---|
 | [1](#option-1-irestore-macos) | macOS | irestore |
 | [2](#option-2-irestore-windows) | Windows | irestore |
-| [3](#option-3-direct-extraction-wizard-macos) | macOS | Direct extraction wizard |
+| [3](#option-3-direct-extraction-wizard-macos) | macOS | Advanced only · experimental wizard requiring security changes |
 
 <a id="macos"></a>
 <a id="irestore-on-macos"></a>
@@ -38,7 +40,7 @@ Select an option number to jump to its instructions.
 
 ### Before starting on macOS
 
-- [ ] An iPhone or iPad with access to the intended HomePods
+- [ ] An iPhone or iPad with administrator access to the intended Apple Home
 - [ ] A cable to connect it to your Mac
 - [ ] The encryption password for the local backup
 - [ ] [irestore](https://github.com/dnicolson/irestore/releases) (the commands below use v0.4.0)
@@ -127,7 +129,7 @@ Have both Finder locations handy. Use the extracted `irestore` file from step 1 
    ```
 
 4. When Terminal shows `Backup Password:`, type the **backup encryption password** and press Return. Terminal keeps your typing hidden. If the password is rejected, rerun the export block with the password used for that backup.
-5. When Terminal prints `Export saved to`, Finder opens the private folder with `keychain.json`. [Continue to Home Assistant import](#import-into-home-assistant).
+5. When Terminal prints `Export saved to`, Finder opens the private folder with `keychain.json`. [Prepare your import](#prepare-your-import).
 
 The original export, partial files and any `failed.bin` can contain sensitive data. Keep them in the private folder. [irestore command source](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768)
 
@@ -142,7 +144,7 @@ The original export, partial files and any `failed.bin` can contain sensitive da
 
 ### Before starting on Windows
 
-- [ ] An iPhone or iPad with access to the intended HomePods
+- [ ] An iPhone or iPad with administrator access to the intended Apple Home
 - [ ] A cable to connect it to your PC
 - [ ] Apple’s **Apple Devices** app or **iTunes**
 - [ ] The password, if you’re using an existing encrypted local backup
@@ -195,7 +197,13 @@ Enter the **backup encryption password** at the hidden prompt. Wait for completi
 
 These commands are for **v0.4.0**, which takes the backup folder as its first argument. Do not substitute a device name or add a `-path` option. [Reviewed command implementation](https://github.com/dnicolson/irestore/blob/7ae67e2e6e43e477c445d4a942c3c6a84f5f8032/cmd/irestore/irestore.go#L768).
 
-Once you’ve saved `keychain.json`, [continue to Home Assistant import](#import-into-home-assistant).
+Once you’ve saved `keychain.json`, [prepare your import](#prepare-your-import).
+
+## Prepare your import
+
+1. Keep the original `keychain.json` in a private local folder. It can contain passwords and other unrelated data.
+2. [Reduce the export locally](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reduce-an-irestore-export). Use the new `homepod-irestore-….json` file named by the tool. If the tool stops, [check the message](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#check-the-result) before trying another backup.
+3. [Continue to Home Assistant import](#import-into-home-assistant). You can skip the direct extraction wizard.
 
 <a id="macos-guided-extraction-wizard"></a>
 <a id="option-3-use-the-macos-extraction-wizard"></a>
@@ -286,8 +294,14 @@ If your export contains only paired accessory records, you can [recover using an
 
 ## Import into Home Assistant
 
-Follow the [guided setup in Home Assistant](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#guided-flow) to import the credentials you prepared.
+Before you start, check that you have
+
+- [ ] A reduced irestore file, a wizard export or selected HAP records with a controller identity and an accessory key for each new HomePod
+- [ ] A local Home Assistant administrator session over HTTPS
+- [ ] HomePods that are powered on and reachable from Home Assistant
+
+Follow the [guided setup in Home Assistant](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Getting-Started#guided-flow) and choose **Paste a CSV or JSON export**. Open the prepared file in a local text editor, paste its entire contents into **CSV or JSON export** and submit. The text is visible while you edit it.
 
 ### Import selected records from irestore
 
-[Reduce the irestore export locally](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reduce-an-irestore-export) to keep unrelated keychain records out of the import form.
+Use the [smaller file you prepared](#prepare-your-import). Home Assistant checks which HomePods match the records and verifies access. If only some succeed, keep those devices and retry the others with an updated export.
