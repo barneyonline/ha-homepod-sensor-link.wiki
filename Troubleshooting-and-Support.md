@@ -65,7 +65,7 @@ If the tool reports that the original already contains possible controller recor
 
 The tool keeps your original accessory records and adds possible controller identities from the second export. Home Assistant verifies the credentials and administrator permissions.
 
-If neither export contains a usable controller identity, try another administrator’s device or review the [direct macOS extraction method](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#option-3-direct-extraction-wizard-macos).
+If neither export contains a usable controller identity, try an encrypted backup from another administrator’s iPhone or iPad in the same Apple Home.
 
 ### CSV contains byte counts
 

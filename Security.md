@@ -30,6 +30,6 @@ Keep all exports private. After successful setup, delete both original exports a
 
 ## Extraction and support
 
-The [direct macOS extraction procedure](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#option-3-direct-extraction-wizard-macos) requires temporary changes to system protections. Follow its restoration steps immediately after extraction, including after a failure.
+Use the [credential extraction guide](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction) to prepare an encrypted backup and reduce the export locally.
 
 Review diagnostic attachments before sharing them. Keep keys, exports, backups and Home Assistant storage private. Use [Troubleshooting and Support](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reporting-a-problem) for general reporting. For security concerns, request a private reporting channel before sharing details. [Repository security policy](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/SECURITY.md)

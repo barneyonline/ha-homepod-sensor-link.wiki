@@ -39,7 +39,7 @@ Device names in the screenshots are anonymised.
 
    <img alt="Choose a credential export or manual credential entry" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/02-import-method-light.png" width="580">
 
-4. For irestore, [prepare a reduced file](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#prepare-your-import) first. Open that file, the wizard JSON or your selected HAP CSV/JSON in a local text editor. Paste the entire contents into **CSV or JSON export** and submit.
+4. For irestore, [prepare a reduced file](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Credential-Extraction#prepare-your-import) first. Open that file or your selected HAP CSV/JSON in a local text editor. Paste the entire contents into **CSV or JSON export** and submit.
 
    <img alt="Paste an authorised CSV or JSON credential export into the native form" src="https://raw.githubusercontent.com/wiki/barneyonline/ha-homepod-sensor-link/images/setup/03-credential-export-light.jpg" width="580">
 
@@ -59,7 +59,7 @@ If a device is missing or setup was interrupted, see [discovery](https://github.
 
 ### Clean up after successful setup
 
-After setup succeeds and fresh readings appear, **delete the JSON/export file or move it to secure encrypted storage**. Clear copied credentials from the clipboard, remove unnecessary export copies and keep backups protected. Never share keys, exports, backups, identifiers, the wizard's private working folder or unreviewed logs.
+After setup succeeds and fresh readings appear, **delete the JSON/export file or move it to secure encrypted storage**. Clear copied credentials from the clipboard, remove unnecessary export copies and keep backups protected. Never share keys, exports, backups, identifiers or unreviewed logs.
 
 ## Recovery, freshness and credentials
 

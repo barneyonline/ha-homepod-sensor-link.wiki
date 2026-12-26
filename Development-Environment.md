@@ -28,19 +28,6 @@ See the [contribution guide](https://github.com/barneyonline/ha-homepod-sensor-l
 
 The gate requires 100% Python statement and branch coverage in every integration module on each pinned Home Assistant version, with zero excluded lines. Background task exceptions fail validation. The Node suite exercises GitHub issue and pull request automation. Codecov reports Python integration coverage.
 
-## macOS helper checks
-
-On macOS, run the synthetic helper check and build the normal binary into a new output directory.
-
-```sh
-sh scripts/test_macos_homekit.sh
-sh scripts/build_macos_homekit.sh /tmp/homepod-helper-build
-/tmp/homepod-helper-build/homekit-export --help
-/tmp/homepod-helper-build/homekit-export --describe-query
-```
-
-The [macOS CI job](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/.github/workflows/validate.yml) runs these checks without signing or accessing a keychain. The Docker gate runs separately.
-
 ## Quality and release gates
 
 Use the [quality checks](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md#quality-checks) for the evidence inventory and stricter checks. The repository’s [release workflows](https://github.com/barneyonline/ha-homepod-sensor-link/blob/main/CONTRIBUTING.md#automation) build and verify artifacts for release preparation. Use [published releases](https://github.com/barneyonline/ha-homepod-sensor-link/releases) to check which changes users can install.

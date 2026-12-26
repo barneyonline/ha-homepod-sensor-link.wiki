@@ -8,7 +8,7 @@
 
 Start with an encrypted local backup of an iPhone or iPad that an administrator uses for the intended Apple Home. Export the keychain with irestore, reduce it on your computer, then paste the smaller file into Home Assistant.
 
-Already have `keychain.json`? [Prepare your import](#prepare-your-import). If you have a selected HAP export or the macOS wizard’s JSON file, [skip to import](#import-into-home-assistant).
+Already have `keychain.json`? [Prepare your import](#prepare-your-import). If you have a selected HAP export, [skip to import](#import-into-home-assistant).
 
 <a id="choose-your-route"></a>
 <a id="choose-an-option"></a>
@@ -25,7 +25,7 @@ Choose your computer below. Both backup methods leave your Mac or PC security se
 |---|---|---|
 | [1](#option-1-irestore-macos) | macOS | irestore |
 | [2](#option-2-irestore-windows) | Windows | irestore |
-| [3](#option-3-direct-extraction-wizard-macos) | macOS | Advanced only · experimental wizard requiring security changes |
+
 
 <a id="macos"></a>
 <a id="irestore-on-macos"></a>
@@ -203,82 +203,7 @@ Once you’ve saved `keychain.json`, [prepare your import](#prepare-your-import)
 
 1. Keep the original `keychain.json` in a private local folder. It can contain passwords and other unrelated data.
 2. [Reduce the export locally](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#reduce-an-irestore-export). Use the new `homepod-irestore-….json` file named by the tool. If the tool stops, [check the message](https://github.com/barneyonline/ha-homepod-sensor-link/wiki/Troubleshooting-and-Support#check-the-result) before trying another backup.
-3. [Continue to Home Assistant import](#import-into-home-assistant). You can skip the direct extraction wizard.
-
-<a id="macos-guided-extraction-wizard"></a>
-<a id="option-3-use-the-macos-extraction-wizard"></a>
-<a id="option-2-use-the-macos-extraction-wizard"></a>
-<a id="direct-extraction-wizard-advanced"></a>
-<a id="option-2-direct-extraction-wizard-macos"></a>
-
-## Option 3: direct extraction wizard (macOS)
-
-**Advanced, experimental alternative for direct extraction from an Apple silicon Mac.**
-
-Run the wizard on the Mac signed into the Apple Account that manages your HomePods. The HomePods must be visible in **Home**.
-
-> **Security changes required:** this route temporarily requires you to disable **System Integrity Protection (SIP)** and **Apple Mobile File Integrity (AMFI)**. The wizard prints the commands and checks the results; security changes and restarts remain manual.
-
-### Before starting
-
-- [ ] Use an **Apple silicon Mac** and a native Terminal session, without Rosetta or running the wizard with `sudo`.
-- [ ] Install **[Xcode](https://developer.apple.com/xcode/resources/) or its [Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools)**, plus **[Python 3.9 or newer](https://docs.python.org/3/using/mac.html#installation-steps)**.
-- [ ] Have a valid **Apple Development** signing certificate. To create one in Xcode, open **Settings → Accounts → Manage Certificates → + → Apple Development**. Keep normal certificate trust checks enabled.
-- [ ] Keep the export folder outside iCloud Drive, shared folders and Git repositories. Leave it in place on the same Mac until restoration is verified.
-
-### 1. Download and start
-
-In Terminal, from a local folder outside cloud-synchronised/shared storage:
-
-```sh
-git clone https://github.com/barneyonline/ha-homepod-sensor-link.git
-cd ha-homepod-sensor-link
-bash scripts/macos_homekit_wizard.sh
-```
-
-Run `bash scripts/macos_homekit_wizard.sh --help` to see the command summary without starting extraction.
-
-### 2. First run: build and save the original settings
-
-The wizard confirms prerequisites, compiles the bundled helper with protections enabled and saves the original boot arguments, including whether the setting was absent. Its private working folder is `~/HomePodSensorLink-Export`, with directory permissions 0700 and credential/state file permissions 0600.
-
-If compilation fails, stop with protections enabled. Otherwise, follow the displayed steps to enter **macOS Recovery → Utilities → Terminal**, temporarily disable SIP, return to normal macOS, apply the displayed AMFI boot argument and restart again. Use the wizard's commands for your saved settings.
-
-After the instructed reboots, return to the same repository folder and rerun:
-
-```sh
-bash scripts/macos_homekit_wizard.sh
-```
-
-### 3. Second run: sign and extract
-
-The wizard verifies that the temporary settings are active in the running system. In **Keychain Access**, copy the complete name of your valid **Apple Development** certificate into the certificate-name prompt. Confirm signing and extraction when asked.
-
-The helper reads only the HomeKit pairing access group and saves its output privately as `~/HomePodSensorLink-Export/homekit-keys.txt`. It does not change HomeKit keychain records or accessory pairings. Keys are not printed to the terminal.
-
-Follow the displayed restoration instructions immediately, including if extraction fails or is cancelled: restore the original boot arguments in normal macOS, return to Recovery to enable SIP, then restart. Keep the private working folder and its saved settings until restoration is verified.
-
-### 4. Third run: create the JSON automatically
-
-Rerun the same wizard command after restoration. It checks SIP, the original boot arguments and the running kernel before reading the private dump.
-
-The wizard automatically parses the extracted keys. If multiple records exist, choose controller identities and paired accessories by **menu number**; only identifiers are displayed. A sole record is selected automatically. Select only the records for the intended HomePods, with up to three controller identities and 64 accessories. If a record cannot be identified, stop rather than guess. You do not copy or type individual keys.
-
-It writes the selected records to a private `homepod-import-….json` file and leaves its exact path visible on the final screen. The JSON is synced and read back before the temporary key dump is deleted. Failed writes or verification keep the dump. If cleanup is interrupted, rerunning the wizard verifies and reuses the recorded JSON and retries cleanup; changed files or unsafe permissions stop cleanup.
-
-Signing certificates and the original HomeKit keychain records are retained.
-
-### Restoration and failures
-
-To display the saved restoration instructions at any time after the original settings have been recorded, run from the same checkout:
-
-```sh
-bash scripts/macos_homekit_wizard.sh --restore
-```
-
-This prints the instructions; you perform the privileged commands and restarts yourself. Restore protections even if extraction fails. Do not delete the private working folder before restoration is verified, or overwrite unrelated boot arguments.
-
-Once the wizard has verified restoration and created the JSON file, [continue to Home Assistant import](#import-into-home-assistant).
+3. [Continue to Home Assistant import](#import-into-home-assistant).
 
 ## Missing controller credentials
 
@@ -296,7 +221,7 @@ If your export contains only paired accessory records, you can [recover using an
 
 Before you start, check that you have
 
-- [ ] A reduced irestore file, a wizard export or selected HAP records with a controller identity and an accessory key for each new HomePod
+- [ ] A reduced irestore file or selected HAP records with a controller identity and an accessory key for each new HomePod
 - [ ] A local Home Assistant administrator session over HTTPS
 - [ ] HomePods that are powered on and reachable from Home Assistant
 
